@@ -25,7 +25,6 @@ export class UserController extends DefaultController {
         @Headers() headers: any,
         @Body() dto: CreateUserRequestDto
     ): Promise<Result<UserEntity, Exception>> {
-        this.logger.log(JSON.stringify(dto));
         return this.userService.create(dto);
     }
 

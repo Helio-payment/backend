@@ -6,6 +6,7 @@ import { UserModule } from './components/user/user.module';
 import { AuthModule } from './components/auth/auth.module';
 import { join } from 'path';
 import { ProductModule } from './components/product/product.module';
+import { DonateModule } from './components/donate/donate.module';
 
 @Module({
     imports: [
@@ -27,7 +28,8 @@ import { ProductModule } from './components/product/product.module';
         DiscordServerModule,
         UserModule,
         AuthModule,
-        ProductModule
+        ProductModule,
+        DonateModule
     ],
 })
 export class AppModule {}

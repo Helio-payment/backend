@@ -126,7 +126,6 @@ export function Handle(config: RouteConfig<any, any>): MethodDecorator {
                 }
                 if (result.isErr())
                     throw result.unwrapErr();
-                this.logger.log("res " + JSON.stringify(result.unwrap()));
                 return plainToInstance(config.res_type, result.unwrap());
             } catch (err: unknown) {
                 if (err instanceof Exception) throw err.toHttpException();
