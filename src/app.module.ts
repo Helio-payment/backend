@@ -5,6 +5,7 @@ import { DiscordServerModule } from './components/discord-server/discord-server.
 import { UserModule } from './components/user/user.module';
 import { AuthModule } from './components/auth/auth.module';
 import { join } from 'path';
+import { ProductModule } from './components/product/product.module';
 
 @Module({
     imports: [
@@ -25,7 +26,8 @@ import { join } from 'path';
         }),
         DiscordServerModule,
         UserModule,
-        AuthModule
+        AuthModule,
+        ProductModule
     ],
 })
 export class AppModule {}

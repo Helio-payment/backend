@@ -1,8 +1,10 @@
 import { AbstractDefaultEntity } from "src/abstract/entity/default.entity.abstract";
-import { Column, Entity } from "typeorm";
+import { Column, Entity, OneToMany } from "typeorm";
+import { ProductEntity } from "../product/product.entity";
 
 export interface DiscordServerEntityInterface {
     server_id: string;
+    products?: ProductEntity[];
 }
 
 @Entity("discord_servers")
@@ -19,4 +21,7 @@ export class DiscordServerEntity extends AbstractDefaultEntity {
         unique: true
     })
     server_id: string;
+
+    @OneToMany(() => ProductEntity, product => product.server, { cascade: true })
+    products: ProductEntity[];
 }

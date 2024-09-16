@@ -80,6 +80,7 @@ export function Handle(config: RouteConfig<any, any>): MethodDecorator {
 
         const method = async function (...args: any[]) {
             this.logger.debug(`Received execute ${config.name} (${config.method})`);
+            this.logger.debug("args " + JSON.stringify(args));
 
             try {
                 const [headers, body] = args;
@@ -93,9 +94,15 @@ export function Handle(config: RouteConfig<any, any>): MethodDecorator {
 
                     if (!token)
                         throw new Exception(HttpStatus.UNAUTHORIZED, ["Missing token"]);
+
+                    const auth: string | undefined = token.split(" ")[1];
+
+                    if (!auth)
+                        throw new Exception(HttpStatus.BAD_REQUEST, ["Missing token"]);
                     try {
-                        payload = await this.authService.logIn(token);
-                    } catch {
+                        payload = await this.authService.logIn(auth);
+                    } catch (err: any) {
+                        this.logger.error(err as string);
                         throw new Exception(HttpStatus.UNAUTHORIZED, ["Wrong token"]);
                     }
 
@@ -113,12 +120,13 @@ export function Handle(config: RouteConfig<any, any>): MethodDecorator {
                 let result: Result<any, Exception>;
 
                 if (user) {
-                    result = await originalMethod.apply(this, [user, args[1]]);
+                    result = await originalMethod.apply(this, [headers, body, user]);
                 } else {
-                    result = await originalMethod.apply(this, [args[1]]);
+                    result = await originalMethod.apply(this, [headers, body]);
                 }
                 if (result.isErr())
                     throw result.unwrapErr();
+                this.logger.log("res " + JSON.stringify(result.unwrap()));
                 return plainToInstance(config.res_type, result.unwrap());
             } catch (err: unknown) {
                 if (err instanceof Exception) throw err.toHttpException();

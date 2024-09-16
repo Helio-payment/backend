@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Headers, Post } from "@nestjs/common";
 import { DefaultController } from "src/abstract/controller/default.controller.abstract";
 import { CreateUserRequestDto } from "./dto-request/create-user-request.dto";
-import { Result } from "oxide.ts";
+import { Ok, Result } from "oxide.ts";
 import { Exception } from "src/utils/exception";
 import { UserEntity } from "./user.entity";
 import { UserService } from "./user.service";
@@ -25,6 +25,7 @@ export class UserController extends DefaultController {
         @Headers() headers: any,
         @Body() dto: CreateUserRequestDto
     ): Promise<Result<UserEntity, Exception>> {
+        this.logger.log(JSON.stringify(dto));
         return this.userService.create(dto);
     }
 
@@ -32,6 +33,7 @@ export class UserController extends DefaultController {
     public async get(
         @Body() dto: CreateUserRequestDto
     ): Promise<Result<[UserResponseDto[], number], Exception>> {
-        return this.userService.fetchManyAndCount(dto)
+        //return this.userService.fetchManyAndCount(dto)
+        return Ok([[], 0])
     }
 }

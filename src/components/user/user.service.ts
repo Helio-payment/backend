@@ -31,7 +31,7 @@ export class UserService extends DefaultService<UserEntity> {
         }))
     }
 
-    public async fetchManyAndCount(): Promise<> {
+    /*public async fetchManyAndCount(): Promise<> {
         
-    }
+    }*/
 }
