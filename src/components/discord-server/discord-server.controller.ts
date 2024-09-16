@@ -1,0 +1,30 @@
+import { Body, Controller, Get, Header, Headers, Req } from "@nestjs/common";
+import { DefaultController } from "src/abstract/controller/default.controller.abstract";
+import { DiscordService } from "./discord-server.service";
+import { Result } from "oxide.ts";
+import { Exception } from "src/utils/exception";
+import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-server-request.dto";
+import { HandleMany } from "src/abstract/decorator/controller.decorator";
+import { DISCORD_ROUTES } from "./discord-server.types";
+import { DiscordServerEntity } from "./discord-server.entity";
+import { AuthService } from "../auth/auth.service";
+import { UserService } from "../user/user.service";
+
+@Controller("discord_server")
+export class DiscordServerController extends DefaultController {
+    public constructor(
+        private readonly discordService: DiscordService,
+        userService: UserService,
+        authService: AuthService
+    ) {
+        super(DiscordServerController.name, userService, authService);
+    }
+
+    @Get("")
+    @HandleMany(DISCORD_ROUTES.GET_DISCORD_SERVERS)
+    public async getAllDiscordServers(
+        @Body() dto: FilterDiscordServerRequestDto
+    ): Promise<Result<[DiscordServerEntity[], number], Exception>> {
+        return this.discordService.fetchManyAndCount(dto);
+    }
+}

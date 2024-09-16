@@ -1,0 +1,31 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { DiscordServerModule } from './components/discord-server/discord-server.module';
+import { UserModule } from './components/user/user.module';
+import { AuthModule } from './components/auth/auth.module';
+import { join } from 'path';
+
+@Module({
+    imports: [
+        ConfigModule.forRoot({ isGlobal: true }),
+        TypeOrmModule.forRootAsync({
+            imports: [ConfigModule],
+            useFactory: (configService: ConfigService) => ({
+                type: 'postgres',
+                host: configService.get('PSQL_HOST'),
+                port: +configService.get('PSQL_PORT'),
+                username: configService.get('PSQL_USERNAME'),
+                password: configService.get('PSQL_PASSWORD'),
+                database: configService.get('PSQL_DATABASE'),
+                entities: [join(__dirname, '**/*.entity{.ts,.js}')],
+                synchronize: configService.get('PSQL_SYNC') === 'true',
+            }),
+            inject: [ConfigService],
+        }),
+        DiscordServerModule,
+        UserModule,
+        AuthModule
+    ],
+})
+export class AppModule {}
