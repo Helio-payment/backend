@@ -1,9 +1,12 @@
 import { RouteConfig, RoutesConfig } from "src/utils/communication.types";
 import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-server-request.dto";
 import { FilterDiscordServerResponseDto } from "./dto-response/filter-discord-server-response.dto";
+import { CreateDiscordServerRequestDto } from "./dto-request/create-discord-server-request.dto";
+import { DiscordServerResponseDto } from "./dto-response/discord-server-response.dto";
 
 interface DiscordServerRoutesInterface extends RoutesConfig {
-    GET_DISCORD_SERVERS: RouteConfig<FilterDiscordServerRequestDto, FilterDiscordServerResponseDto>
+    GET_DISCORD_SERVERS: RouteConfig<FilterDiscordServerRequestDto, FilterDiscordServerResponseDto>,
+    CREATE: RouteConfig<CreateDiscordServerRequestDto, DiscordServerResponseDto>
 }
 
 export const DISCORD_ROUTES: DiscordServerRoutesInterface = {
@@ -14,6 +17,15 @@ export const DISCORD_ROUTES: DiscordServerRoutesInterface = {
         sign: true,
         req_type: FilterDiscordServerRequestDto,
         res_type: FilterDiscordServerResponseDto,
+        user_relations: {}
+    },
+    CREATE: {
+        name: "create_discord",
+        method: "POST",
+        is_admin: false,
+        sign: true,
+        req_type: CreateDiscordServerRequestDto,
+        res_type: DiscordServerResponseDto,
         user_relations: {}
     }
 };

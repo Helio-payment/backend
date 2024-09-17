@@ -6,6 +6,7 @@ import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-serv
 import { FilterDiscordServerResponseDto } from "./dto-response/filter-discord-server-response.dto";
 import { Exception } from "src/utils/exception";
 import { Result } from "oxide.ts";
+import { CreateDiscordServerRequestDto } from "./dto-request/create-discord-server-request.dto";
 
 export class DiscordService extends DefaultService<DiscordServerEntity> {
     public constructor(
@@ -21,5 +22,12 @@ export class DiscordService extends DefaultService<DiscordServerEntity> {
             },
             ...this.formatFilterRequest(dto)
         })
+    }
+
+    public create(dto: CreateDiscordServerRequestDto): Promise<Result<DiscordServerEntity, Exception>> {
+        return this.saveOne(new DiscordServerEntity({
+            server_id: dto.server_id,
+            paypal_link: dto.paypal_link ?? undefined
+        }))
     }
 }

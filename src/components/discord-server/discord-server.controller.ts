@@ -1,14 +1,16 @@
-import { Body, Controller, Get, Header, Headers, Req } from "@nestjs/common";
+import { Body, Controller, Get, Post } from "@nestjs/common";
 import { DefaultController } from "src/abstract/controller/default.controller.abstract";
 import { DiscordService } from "./discord-server.service";
 import { Result } from "oxide.ts";
 import { Exception } from "src/utils/exception";
 import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-server-request.dto";
-import { HandleMany } from "src/abstract/decorator/controller.decorator";
+import { Handle, HandleMany } from "src/abstract/decorator/controller.decorator";
 import { DISCORD_ROUTES } from "./discord-server.types";
 import { DiscordServerEntity } from "./discord-server.entity";
 import { AuthService } from "../auth/auth.service";
 import { UserService } from "../user/user.service";
+import { CreateDiscordServerRequestDto } from "./dto-request/create-discord-server-request.dto";
+import { DiscordServerResponseDto } from "./dto-response/discord-server-response.dto";
 
 @Controller("discord_server")
 export class DiscordServerController extends DefaultController {
@@ -26,5 +28,13 @@ export class DiscordServerController extends DefaultController {
         @Body() dto: FilterDiscordServerRequestDto
     ): Promise<Result<[DiscordServerEntity[], number], Exception>> {
         return this.discordService.fetchManyAndCount(dto);
+    }
+
+    @Post("")
+    @Handle(DISCORD_ROUTES.CREATE)
+    public async createDiscordServer(
+        @Body() dto: CreateDiscordServerRequestDto
+    ): Promise<Result<DiscordServerEntity, Exception>> {
+        return this.discordService.create(dto)
     }
 }
