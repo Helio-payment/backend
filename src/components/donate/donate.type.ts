@@ -1,4 +1,4 @@
-import { RouteConfig, RoutesConfig } from "src/utils/communication.types";
+import { RouteConfig, RoutesConfig } from "../../utils/communication.types";
 import { DonateRequestDto } from "./dto-request/donate-request.dto";
 import { DonateResponseDto } from "./dto-response/donate-response.dto";
 

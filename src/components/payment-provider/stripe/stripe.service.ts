@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import Stripe from 'stripe';
 import { AbstractPaymentProvider } from '../payment-provider.service';
 import { Ok, Result } from 'oxide.ts';
-import { Exception } from 'src/utils/exception';
+import { Exception } from '../../../utils/exception';
 
 @Injectable()
 export class StripeService extends AbstractPaymentProvider {

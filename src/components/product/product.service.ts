@@ -5,7 +5,7 @@ import { Repository } from "typeorm";
 import { CreateProductDto } from "./dto-request/create-product-request.dto";
 import { UserEntity } from "../user/user.entity";
 import { Result } from "oxide.ts";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../utils/exception";
 
 export class ProductService extends DefaultService<ProductEntity> {
     public constructor(

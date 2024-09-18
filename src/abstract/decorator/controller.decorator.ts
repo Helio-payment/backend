@@ -2,11 +2,11 @@ import { HttpStatus, Logger } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { plainToInstance } from "class-transformer";
 import { Option, Result } from "oxide.ts";
-import { AuthPayload } from "src/components/auth/auth.service";
-import { FetchUserRequestType } from "src/components/user/dto-request/fetch-user-request.dto";
-import { UserEntity } from "src/components/user/user.entity";
-import { RouteConfig } from "src/utils/communication.types";
-import { Exception } from "src/utils/exception";
+import { AuthPayload } from "../../components/auth/auth.service";
+import { FetchUserRequestType } from "../../components/user/dto-request/fetch-user-request.dto";
+import { UserEntity } from "../../components/user/user.entity";
+import { RouteConfig } from "../../utils/communication.types";
+import { Exception } from "../../utils/exception";
 
 export function HandleMany(config: RouteConfig<any, any>): MethodDecorator {
     return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {

@@ -2,7 +2,7 @@ import { Body, Controller, Logger, Post } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { SignRequestDto } from "./dto-request/sign-request.dto";
 import { Result } from "oxide.ts";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../utils/exception";
 import { AuthToken } from "./auth.types";
 
 @Controller("auth")

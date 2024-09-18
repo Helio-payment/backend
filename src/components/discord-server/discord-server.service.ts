@@ -1,10 +1,9 @@
-import { DefaultService } from "src/abstract/service/default.service";
+import { DefaultService } from "../../abstract/service/default.service";
 import { DiscordServerEntity } from "./discord-server.entity";
 import { InjectRepository } from "@nestjs/typeorm";
-import { Repository, ReturningStatementNotSupportedError } from "typeorm";
+import { Repository } from "typeorm";
 import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-server-request.dto";
-import { FilterDiscordServerResponseDto } from "./dto-response/filter-discord-server-response.dto";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../utils/exception";
 import { Result } from "oxide.ts";
 import { CreateDiscordServerRequestDto } from "./dto-request/create-discord-server-request.dto";
 

@@ -2,7 +2,7 @@ import { Body, Controller, Get, Headers, Post } from "@nestjs/common";
 import { DefaultController } from "src/abstract/controller/default.controller.abstract";
 import { CreateUserRequestDto } from "./dto-request/create-user-request.dto";
 import { Ok, Result } from "oxide.ts";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../utils/exception";
 import { UserEntity } from "./user.entity";
 import { UserService } from "./user.service";
 import { AuthService } from "../auth/auth.service";

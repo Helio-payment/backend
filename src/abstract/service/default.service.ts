@@ -1,7 +1,7 @@
 import { HttpStatus, Logger } from '@nestjs/common';
 
 import { Err, None, Ok, Option, Result, Some } from 'oxide.ts';
-import { Exception } from 'src/utils/exception';
+import { Exception } from '../../utils/exception';
 import { FindManyOptions, ObjectLiteral, Repository, SaveOptions, SelectQueryBuilder } from 'typeorm';
 import { AbstractFilterRequestDto } from '../dto-request/filter-request.dto.abstract';
 

@@ -1,6 +1,6 @@
 import { Logger } from "@nestjs/common";
-import { AuthService } from "src/components/auth/auth.service";
-import { UserService } from "src/components/user/user.service";
+import { AuthService } from "../../components/auth/auth.service";
+import { UserService } from "../../components/user/user.service";
 
 export abstract class DefaultController {
     protected logger: Logger;

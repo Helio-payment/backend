@@ -1,4 +1,4 @@
-import { RouteConfig, RoutesConfig } from "src/utils/communication.types";
+import { RouteConfig, RoutesConfig } from "../../utils/communication.types";
 import { CreateUserRequestDto } from "./dto-request/create-user-request.dto";
 import { UserResponseDto } from "./dto-response/user-response.dto";
 

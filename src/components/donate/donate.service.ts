@@ -2,7 +2,7 @@ import { HttpStatus, Injectable } from "@nestjs/common";
 import { DonateRequestDto, PaymentProvider } from "./dto-request/donate-request.dto";
 import { Err, Ok, Result } from "oxide.ts";
 import { DonateResponseDto } from "./dto-response/donate-response.dto";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../utils/exception";
 import { StripeService } from "../payment-provider/stripe/stripe.service";
 import { PaypalService } from "../payment-provider/paypal/paypal.service";
 

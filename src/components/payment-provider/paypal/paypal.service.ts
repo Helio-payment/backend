@@ -1,7 +1,7 @@
 import { HttpStatus, Injectable, Logger } from "@nestjs/common";
 import { AbstractPaymentProvider } from "../payment-provider.service";
 import { Err, Ok, Result } from "oxide.ts";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../../utils/exception";
 
 @Injectable()
 export class PaypalService extends AbstractPaymentProvider {

@@ -3,7 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import { UserService } from '../user/user.service';
 import { Err, Ok, Option, Result } from 'oxide.ts';
 import { UserEntity } from '../user/user.entity';
-import { Exception } from 'src/utils/exception';
+import { Exception } from '../../utils/exception';
 import { AuthToken } from './auth.types';
 import { FetchUserRequestType } from '../user/dto-request/fetch-user-request.dto';
 

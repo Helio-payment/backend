@@ -7,7 +7,7 @@ import { PRODUCT_ROUTES } from "./product.type";
 import { CreateProductDto } from "./dto-request/create-product-request.dto";
 import { Result } from "oxide.ts";
 import { ProductEntity } from "./product.entity";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../utils/exception";
 import { ProductService } from "./product.service";
 import { UserEntity } from "../user/user.entity";
 

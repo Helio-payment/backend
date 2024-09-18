@@ -3,7 +3,7 @@ import { UserEntity } from "./user.entity";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { Option, Result } from "oxide.ts";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../utils/exception";
 import { FetchUserRequestDto, FetchUserRequestType } from "./dto-request/fetch-user-request.dto";
 import { CreateUserRequestDto } from "./dto-request/create-user-request.dto";
 

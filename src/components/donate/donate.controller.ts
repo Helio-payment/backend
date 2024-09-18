@@ -1,13 +1,13 @@
 import { Body, Controller, Get, Headers, Post } from "@nestjs/common";
-import { DefaultController } from "src/abstract/controller/default.controller.abstract";
+import { DefaultController } from "../../abstract/controller/default.controller.abstract";
 import { UserService } from "../user/user.service";
 import { AuthService } from "../auth/auth.service";
-import { Handle } from "src/abstract/decorator/controller.decorator";
+import { Handle } from "../../abstract/decorator/controller.decorator";
 import { DONATE_ROUTES } from "./donate.type";
 import { DonateRequestDto } from "./dto-request/donate-request.dto";
 import { Result } from "oxide.ts";
 import { DonateResponseDto } from "./dto-response/donate-response.dto";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../utils/exception";
 import { DonateService } from "./donate.service";
 
 @Controller("donate")
