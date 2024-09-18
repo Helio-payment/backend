@@ -10,7 +10,7 @@ export const USER_ROUTES: UserRoutesInterface = {
     CREATE: {
         is_admin: false,
         method: "POST",
-        name: "create user",
+        name: "user",
         req_type: CreateUserRequestDto,
         res_type: UserResponseDto,
         sign: false,

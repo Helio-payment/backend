@@ -11,7 +11,7 @@ interface DiscordServerRoutesInterface extends RoutesConfig {
 
 export const DISCORD_ROUTES: DiscordServerRoutesInterface = {
     GET_DISCORD_SERVERS: {
-        name: "discord_servers",
+        name: "discord_server",
         method: "GET",
         is_admin: true,
         sign: true,
@@ -20,7 +20,7 @@ export const DISCORD_ROUTES: DiscordServerRoutesInterface = {
         user_relations: {}
     },
     CREATE: {
-        name: "create_discord",
+        name: "discord_server",
         method: "POST",
         is_admin: false,
         sign: true,
