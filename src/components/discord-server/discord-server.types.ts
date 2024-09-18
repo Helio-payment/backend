@@ -1,4 +1,4 @@
-import { RouteConfig, RoutesConfig } from "src/utils/communication.types";
+import { RouteConfig, RoutesConfig } from "../../utils/communication.types";
 import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-server-request.dto";
 import { FilterDiscordServerResponseDto } from "./dto-response/filter-discord-server-response.dto";
 import { CreateDiscordServerRequestDto } from "./dto-request/create-discord-server-request.dto";

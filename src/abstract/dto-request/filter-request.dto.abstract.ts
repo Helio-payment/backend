@@ -1,5 +1,5 @@
 import { IsEnum, IsInt, IsOptional, Max, Min } from 'class-validator';
-import { OrderEnum } from 'src/enum/order.enum';
+import { OrderEnum } from '../../enum/order.enum';
 
 export abstract class AbstractFilterRequestDto {
     @IsOptional()
