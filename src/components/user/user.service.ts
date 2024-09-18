@@ -1,4 +1,4 @@
-import { DefaultService } from "src/abstract/service/default.service";
+import { DefaultService } from "../../abstract/service/default.service";
 import { UserEntity } from "./user.entity";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";

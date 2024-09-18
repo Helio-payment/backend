@@ -1,4 +1,4 @@
-import { AbstractDefaultEntity } from "src/abstract/entity/default.entity.abstract";
+import { AbstractDefaultEntity } from "../../abstract/entity/default.entity.abstract";
 import { Column, Entity, ManyToOne } from "typeorm";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 import { UserEntity } from "../user/user.entity";

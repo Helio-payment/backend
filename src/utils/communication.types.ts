@@ -1,5 +1,5 @@
 import { Type } from '@nestjs/common';
-import { UserEntity } from 'src/components/user/user.entity';
+import { UserEntity } from '../components/user/user.entity';
 
 import { FindOptionsRelations } from 'typeorm';
 

@@ -1,8 +1,8 @@
 import { Body, Controller, Headers, Post } from "@nestjs/common";
-import { DefaultController } from "src/abstract/controller/default.controller.abstract";
+import { DefaultController } from "../../abstract/controller/default.controller.abstract";
 import { UserService } from "../user/user.service";
 import { AuthService } from "../auth/auth.service";
-import { Handle, HandleMany } from "src/abstract/decorator/controller.decorator";
+import { Handle, HandleMany } from "../../abstract/decorator/controller.decorator";
 import { PRODUCT_ROUTES } from "./product.type";
 import { CreateProductDto } from "./dto-request/create-product-request.dto";
 import { Result } from "oxide.ts";

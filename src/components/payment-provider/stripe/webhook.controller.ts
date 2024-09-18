@@ -1,6 +1,6 @@
 import { Controller, Logger, Post, Req, Res } from "@nestjs/common";
 import { Request, Response } from "express";
-import { DefaultController } from "src/abstract/controller/default.controller.abstract";
+import { DefaultController } from "../../../abstract/controller/default.controller.abstract";
 
 @Controller("stripe/webhook")
 export class StripeWebhookController extends DefaultController {
