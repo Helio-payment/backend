@@ -62,9 +62,12 @@ export function HandleMany(config: RouteConfig<any, any>): MethodDecorator {
 
                 return plainToInstance(config.res_type, { data, count });
             } catch (err: unknown) {
-                if (err instanceof Exception) throw err.toHttpException();
+                if (err instanceof Exception) {
+                    this.logger.error("Handled error " + err.message)
+                    throw err.toHttpException()
+                };
 
-                this.logger.error(`Failed to execute ${config.name} (${config.method}): ${err as string}`);
+                this.logger.fatal(`Failed to execute ${config.name} (${config.method}): ${err as string}`);
 
                 throw (new Exception(HttpStatus.INTERNAL_SERVER_ERROR, [err as string])).toHttpException();
             }
@@ -83,7 +86,7 @@ export function Handle(config: RouteConfig<any, any>): MethodDecorator {
             this.logger.debug("args " + JSON.stringify(args));
 
             try {
-                const [headers, body] = args;
+                const [headers, {"body": body}] = args;
                 let user: UserEntity | undefined = undefined;
                 let payload: AuthPayload;
 
@@ -92,13 +95,17 @@ export function Handle(config: RouteConfig<any, any>): MethodDecorator {
                 if (config.sign) {
                     const token: string | undefined = headers["authorization"];
 
-                    if (!token)
+                    if (!token) {
+                        this.logger.warn("Missing token")
                         throw new Exception(HttpStatus.UNAUTHORIZED, ["Missing token"]);
+                    }
 
                     const auth: string | undefined = token.split(" ")[1];
 
-                    if (!auth)
+                    if (!auth) {
+                        this.logger.warn("Missing token")
                         throw new Exception(HttpStatus.BAD_REQUEST, ["Missing token"]);
+                    }
                     try {
                         payload = await this.authService.logIn(auth);
                     } catch (err: any) {
@@ -128,7 +135,10 @@ export function Handle(config: RouteConfig<any, any>): MethodDecorator {
                     throw result.unwrapErr();
                 return plainToInstance(config.res_type, result.unwrap());
             } catch (err: unknown) {
-                if (err instanceof Exception) throw err.toHttpException();
+                if (err instanceof Exception) {
+                    this.logger.error(JSON.stringify(err.message));
+                    throw err.toHttpException();
+                }
 
                 this.logger.error(`Failed to execute ${config.name} (${config.method}): ${err as string}`);
 

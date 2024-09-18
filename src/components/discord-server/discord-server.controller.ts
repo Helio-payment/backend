@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from "@nestjs/common";
+import { Body, Controller, Get, Headers, Post } from "@nestjs/common";
 import { DefaultController } from "../../abstract/controller/default.controller.abstract";
 import { DiscordService } from "./discord-server.service";
 import { Result } from "oxide.ts";
@@ -25,6 +25,7 @@ export class DiscordServerController extends DefaultController {
     @Get("")
     @HandleMany(DISCORD_ROUTES.GET_DISCORD_SERVERS)
     public async getAllDiscordServers(
+        @Headers() headers: any,
         @Body() dto: FilterDiscordServerRequestDto
     ): Promise<Result<[DiscordServerEntity[], number], Exception>> {
         return this.discordService.fetchManyAndCount(dto);
@@ -33,8 +34,10 @@ export class DiscordServerController extends DefaultController {
     @Post("")
     @Handle(DISCORD_ROUTES.CREATE)
     public async createDiscordServer(
+        @Headers() headers: any,
         @Body() dto: CreateDiscordServerRequestDto
     ): Promise<Result<DiscordServerEntity, Exception>> {
+        this.logger.debug("dto " + JSON.stringify(dto));
         return this.discordService.create(dto)
     }
 }

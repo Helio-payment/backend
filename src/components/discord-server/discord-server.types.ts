@@ -23,7 +23,7 @@ export const DISCORD_ROUTES: DiscordServerRoutesInterface = {
         name: "discord_server",
         method: "POST",
         is_admin: false,
-        sign: true,
+        sign: false,
         req_type: CreateDiscordServerRequestDto,
         res_type: DiscordServerResponseDto,
         user_relations: {}
