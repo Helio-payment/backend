@@ -6,9 +6,8 @@ import { Exception } from "../../utils/exception";
 import { UserEntity } from "./user.entity";
 import { UserService } from "./user.service";
 import { AuthService } from "../auth/auth.service";
-import { Handle } from "../../abstract/decorator/controller.decorator";
-import { USER_ROUTES } from "./user.types";
 import { UserResponseDto } from "./dto-response/user-response.dto";
+import { plainToInstance } from "class-transformer";
 
 @Controller("user")
 export class UserController extends DefaultController {
@@ -20,12 +19,14 @@ export class UserController extends DefaultController {
     }
 
     @Post("")
-    @Handle(USER_ROUTES.CREATE)
     public async create(
-        @Headers() headers: any,
         @Body() dto: CreateUserRequestDto
-    ): Promise<Result<UserEntity, Exception>> {
-        return this.userService.create(dto);
+    ): Promise<UserResponseDto> {
+        const res: Result<UserEntity, Exception> = await this.userService.create(dto);
+
+        if (res.isErr())
+            throw res.unwrapErr().toHttpException()
+        return plainToInstance(UserResponseDto, res.unwrap());
     }
 
     @Get("")

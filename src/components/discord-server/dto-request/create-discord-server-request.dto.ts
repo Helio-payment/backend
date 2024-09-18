@@ -8,5 +8,5 @@ export class CreateDiscordServerRequestDto {
 
     @IsDefined()
     @IsString()
-    server_id: string;
+    discord_id: string;
 }

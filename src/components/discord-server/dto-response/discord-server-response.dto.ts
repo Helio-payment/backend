@@ -7,4 +7,7 @@ export class DiscordServerResponseDto {
 
     @Expose()
     discord_id: string;
+
+    @Expose()
+    paypal_link?: string;
 }

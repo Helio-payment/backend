@@ -1,15 +1,15 @@
-import { Body, Controller, Headers, Post } from "@nestjs/common";
+import { Body, Controller, Post } from "@nestjs/common";
 import { DefaultController } from "../../abstract/controller/default.controller.abstract";
 import { UserService } from "../user/user.service";
 import { AuthService } from "../auth/auth.service";
-import { Handle, HandleMany } from "../../abstract/decorator/controller.decorator";
-import { PRODUCT_ROUTES } from "./product.type";
 import { CreateProductDto } from "./dto-request/create-product-request.dto";
 import { Result } from "oxide.ts";
 import { ProductEntity } from "./product.entity";
 import { Exception } from "../../utils/exception";
 import { ProductService } from "./product.service";
 import { UserEntity } from "../user/user.entity";
+import { ProductResponseDto } from "./dto-response/product-response.dto";
+import { plainToInstance } from "class-transformer";
 
 @Controller("product")
 export class ProductController extends DefaultController {
@@ -22,12 +22,14 @@ export class ProductController extends DefaultController {
     }
 
     @Post()
-    @Handle(PRODUCT_ROUTES.CREATE)
     public async createProduct(
-        @Headers() headers: any,
         @Body() dto: CreateProductDto,
         user: UserEntity
-    ): Promise<Result<ProductEntity, Exception>> {
-        return this.productService.create(user, dto);
+    ): Promise<ProductResponseDto> {
+        const res: Result<ProductEntity, Exception> = await this.productService.create(user, dto);
+
+        if (res.isErr())
+            throw res.unwrapErr().toHttpException();
+        return plainToInstance(ProductResponseDto, res.unwrap());
     }
 }

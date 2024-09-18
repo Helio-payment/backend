@@ -13,7 +13,7 @@ export class DonateRequestDto {
     @IsDefined()
     @IsString()
     @IsNotEmpty()
-    server_id: string;
+    discord_id: string;
 
     @IsDefined()
     @IsNumber()

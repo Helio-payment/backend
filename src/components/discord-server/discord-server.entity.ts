@@ -3,7 +3,7 @@ import { Column, Entity, OneToMany } from "typeorm";
 import { ProductEntity } from "../product/product.entity";
 
 export interface DiscordServerEntityInterface {
-    server_id: string;
+    discord_id: string;
     paypal_link?: string;
     products?: ProductEntity[];
 }
@@ -21,7 +21,7 @@ export class DiscordServerEntity extends AbstractDefaultEntity {
         nullable: false,
         unique: true
     })
-    server_id: string;
+    discord_id: string;
 
     @Column({
         unique: false,
