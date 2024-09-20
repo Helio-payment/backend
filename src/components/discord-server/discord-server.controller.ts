@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Headers, HttpStatus, Param, Post, Query } from "@nestjs/common";
 import { DefaultController } from "../../abstract/controller/default.controller.abstract";
-import { DiscordService } from "./discord-server.service";
+import { DiscordServerService } from "./discord-server.service";
 import { None, Ok, Option, Result } from "oxide.ts";
 import { Exception } from "../../utils/exception";
 import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-server-request.dto";
@@ -16,7 +16,7 @@ import { FetchDiscordServerTypeEnum } from "./dto-request/fetch-discord-server-r
 @Controller("discord_server")
 export class DiscordServerController extends DefaultController {
     public constructor(
-        private readonly discordService: DiscordService,
+        private readonly discordService: DiscordServerService,
         userService: UserService,
         authService: AuthService
     ) {

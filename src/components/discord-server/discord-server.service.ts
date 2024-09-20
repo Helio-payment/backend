@@ -8,11 +8,11 @@ import { Option, Result } from "oxide.ts";
 import { CreateDiscordServerRequestDto } from "./dto-request/create-discord-server-request.dto";
 import { FetchDiscordServerRequestDto, FetchDiscordServerTypeEnum } from "./dto-request/fetch-discord-server-request.dto";
 
-export class DiscordService extends DefaultService<DiscordServerEntity> {
+export class DiscordServerService extends DefaultService<DiscordServerEntity> {
     public constructor(
         @InjectRepository(DiscordServerEntity) discordServerRepository: Repository<DiscordServerEntity>
     ) {
-        super(DiscordService.name, discordServerRepository)
+        super(DiscordServerService.name, discordServerRepository)
     }
 
     public fetchManyAndCount(dto: FilterDiscordServerRequestDto): Promise<Result<[DiscordServerEntity[], number], Exception>> {

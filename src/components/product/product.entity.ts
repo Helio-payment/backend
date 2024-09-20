@@ -7,6 +7,7 @@ export interface ProductEntityInterface {
     price: number;
     name: string;
     created_by: UserEntity;
+    server: DiscordServerEntity;
 }
 
 @Entity("products")
@@ -30,7 +31,7 @@ export class ProductEntity extends AbstractDefaultEntity {
     })
     name: string;
 
-    @ManyToOne(() => DiscordServerEntity, server => server.products, { cascade: false })
+    @ManyToOne(() => DiscordServerEntity, server => server.products, { nullable: false, cascade: false })
     server: DiscordServerEntity;
 
     @ManyToOne(() => UserEntity, user => user.products_created, { cascade: false, nullable: false })
