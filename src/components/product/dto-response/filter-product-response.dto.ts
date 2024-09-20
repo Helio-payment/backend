@@ -1,5 +1,5 @@
 import { Exclude, Expose, Type } from "class-transformer";
-import { AbstractFilterResponseDto } from "src/abstract/dto-response/filter-response.dto.abstract";
+import { AbstractFilterResponseDto } from "../../../abstract/dto-response/filter-response.dto.abstract";
 import { ProductResponseDto } from "./product-response.dto";
 
 @Exclude()
