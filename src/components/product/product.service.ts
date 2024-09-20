@@ -9,6 +9,8 @@ import { Exception } from "../../utils/exception";
 import { DiscordServerService } from "../discord-server/discord-server.service";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 import { HttpStatus } from "@nestjs/common";
+import { FilterProductRequestDto } from "./dto-request/filter-product-request.dto";
+import { FetchDiscordServerTypeEnum } from "../discord-server/dto-request/fetch-discord-server-request.dto";
 
 export class ProductService extends DefaultService<ProductEntity> {
     public constructor(
@@ -32,5 +34,17 @@ export class ProductService extends DefaultService<ProductEntity> {
             created_by: user,
             server: res.unwrap().unwrap()
         }));
+    }
+
+    public async fetchMany(dto: FilterProductRequestDto): Promise<Result<[ProductEntity[], number], Exception>> {
+        return this.findManyAndCount({
+            where: {
+                server: {
+                    uuid: dto.discord_server.type === FetchDiscordServerTypeEnum.UUID ? dto.discord_server.value : undefined,
+                    discord_id: dto.discord_server.type === FetchDiscordServerTypeEnum.SERVER_ID ? dto.discord_server.value : undefined
+                }
+            },
+            ...this.formatFilterRequest(dto)
+        })
     }
 }

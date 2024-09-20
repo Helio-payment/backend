@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from "@nestjs/common";
+import { Body, Controller, Get, Post, Query } from "@nestjs/common";
 import { DefaultController } from "../../abstract/controller/default.controller.abstract";
 import { UserService } from "../user/user.service";
 import { AuthService } from "../auth/auth.service";
@@ -10,6 +10,8 @@ import { ProductService } from "./product.service";
 import { UserEntity } from "../user/user.entity";
 import { ProductResponseDto } from "./dto-response/product-response.dto";
 import { plainToInstance } from "class-transformer";
+import { FilterProductResponseDto } from "./dto-response/filter-product-response.dto";
+import { FilterProductRequestDto } from "./dto-request/filter-product-request.dto";
 
 @Controller("product")
 export class ProductController extends DefaultController {
@@ -31,5 +33,19 @@ export class ProductController extends DefaultController {
         if (res.isErr())
             throw res.unwrapErr().toHttpException();
         return plainToInstance(ProductResponseDto, res.unwrap());
+    }
+
+    @Get()
+    public async getProducts(
+        @Query() dto: FilterProductRequestDto
+    ): Promise<FilterProductResponseDto> {
+        const res: Result<[ProductEntity[], number], Exception> = await this.productService.fetchMany(dto);
+
+        if (res.isErr())
+            throw res.unwrapErr().toHttpException();
+
+        const [data, count] = res.unwrap();
+
+        return plainToInstance(FilterProductResponseDto, { data, count });
     }
 }
