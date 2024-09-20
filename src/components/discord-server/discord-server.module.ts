@@ -9,6 +9,7 @@ import { UserModule } from "../user/user.module";
 @Module({
     imports: [TypeOrmModule.forFeature([DiscordServerEntity]), AuthModule, UserModule],
     providers: [DiscordServerService],
-    controllers: [DiscordServerController]
+    controllers: [DiscordServerController],
+    exports: [DiscordServerService]
 })
 export class DiscordServerModule {}

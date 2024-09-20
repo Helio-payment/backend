@@ -13,6 +13,7 @@ import { plainToInstance } from "class-transformer";
 import { DiscordServerResponseDto } from "./dto-response/discord-server-response.dto";
 import { FetchDiscordServerTypeEnum } from "./dto-request/fetch-discord-server-request.dto";
 import { UpdateDiscordServerRequestDto } from "./dto-request/update-discord-server-request.dto";
+import { SetupDiscordServerRequestDto } from "./dto-request/setup-discord-server-request.dto";
 
 @Controller("discord_server")
 export class DiscordServerController extends DefaultController {
@@ -60,6 +61,17 @@ export class DiscordServerController extends DefaultController {
         @Body() dto: CreateDiscordServerRequestDto
     ): Promise<DiscordServerResponseDto> {
         const res: Result<DiscordServerEntity, Exception> = await this.discordService.create(dto)
+
+        if (res.isErr())
+            throw res.unwrapErr().toHttpException();
+        return plainToInstance(DiscordServerResponseDto, res.unwrap());
+    }
+
+    @Post("/setup")
+    public async setupDiscordServer(
+        @Body() dto: SetupDiscordServerRequestDto
+    ): Promise<DiscordServerResponseDto> {
+        const res: Result<DiscordServerEntity, Exception> = await this.discordService.setup(dto)
 
         if (res.isErr())
             throw res.unwrapErr().toHttpException();

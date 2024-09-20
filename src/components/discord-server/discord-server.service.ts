@@ -4,11 +4,12 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-server-request.dto";
 import { Exception } from "../../utils/exception";
-import { Err, Option, Result } from "oxide.ts";
+import { Err, Ok, Option, Result } from "oxide.ts";
 import { CreateDiscordServerRequestDto } from "./dto-request/create-discord-server-request.dto";
 import { FetchDiscordServerRequestDto, FetchDiscordServerTypeEnum } from "./dto-request/fetch-discord-server-request.dto";
 import { UpdateDiscordServerRequestDto } from "./dto-request/update-discord-server-request.dto";
 import { HttpStatus } from "@nestjs/common";
+import { SetupDiscordServerRequestDto } from "./dto-request/setup-discord-server-request.dto";
 
 export class DiscordServerService extends DefaultService<DiscordServerEntity> {
     public constructor(
@@ -41,6 +42,21 @@ export class DiscordServerService extends DefaultService<DiscordServerEntity> {
             discord_id: dto.discord_id,
             paypal_link: dto.paypal_link ?? undefined
         }))
+    }
+
+    public async setup(dto: SetupDiscordServerRequestDto): Promise<Result<DiscordServerEntity, Exception>> {
+        const res: Result<Option<DiscordServerEntity>, Exception> = await this.fetch({
+            type: FetchDiscordServerTypeEnum.SERVER_ID,
+            value: dto.discord_id
+        });
+
+        if (res.isErr())
+            return res;
+        if (res.unwrap().isSome())
+            return Ok(res.unwrap().unwrap());
+        return this.create({
+            discord_id: dto.discord_id
+        });
     }
 
     public async update(dto: UpdateDiscordServerRequestDto): Promise<Result<DiscordServerEntity, Exception>> {
