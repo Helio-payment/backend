@@ -16,5 +16,5 @@ export class FilterProductRequestDto extends AbstractFilterRequestDto {
 
     @IsOptional()
     @IsEnum(FilterProductOrderEnum)
-    order_column: FilterProductOrderEnum = FilterProductOrderEnum.UUID;
+    order_column?: FilterProductOrderEnum = FilterProductOrderEnum.UUID;
 }

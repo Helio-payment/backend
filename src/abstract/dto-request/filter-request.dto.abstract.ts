@@ -17,5 +17,5 @@ export abstract class AbstractFilterRequestDto {
     @IsEnum(OrderEnum)
     order: OrderEnum = OrderEnum.DESC;
 
-    abstract order_column: string;
+    abstract order_column?: string;
 }
