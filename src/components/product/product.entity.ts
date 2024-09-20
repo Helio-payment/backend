@@ -33,7 +33,4 @@ export class ProductEntity extends AbstractDefaultEntity {
 
     @ManyToOne(() => DiscordServerEntity, server => server.products, { nullable: false, cascade: false })
     server: DiscordServerEntity;
-
-    @ManyToOne(() => UserEntity, user => user.products_created, { cascade: false, nullable: false })
-    created_by: UserEntity;
 }

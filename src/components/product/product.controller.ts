@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Query } from "@nestjs/common";
+import { Body, Controller, Get, Post, Query, ValidationPipe } from "@nestjs/common";
 import { DefaultController } from "../../abstract/controller/default.controller.abstract";
 import { UserService } from "../user/user.service";
 import { AuthService } from "../auth/auth.service";
@@ -39,6 +39,9 @@ export class ProductController extends DefaultController {
     public async getProducts(
         @Query() dto: FilterProductRequestDto
     ): Promise<FilterProductResponseDto> {
+        dto = await new ValidationPipe().transform(dto, { type: 'body', metatype: FilterProductRequestDto })
+
+        this.logger.debug("dto = " + JSON.stringify(dto));
         const res: Result<[ProductEntity[], number], Exception> = await this.productService.fetchMany(dto);
 
         if (res.isErr())
@@ -49,3 +52,4 @@ export class ProductController extends DefaultController {
         return plainToInstance(FilterProductResponseDto, { data, count });
     }
 }
+    

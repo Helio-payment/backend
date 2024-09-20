@@ -1,6 +1,5 @@
 import { AbstractDefaultEntity } from "../../abstract/entity/default.entity.abstract";
 import { Column, Entity, OneToMany } from "typeorm";
-import { ProductEntity } from "../product/product.entity";
 
 export interface UserEntityInterface {
     is_admin?: boolean;
@@ -38,7 +37,4 @@ export class UserEntity extends AbstractDefaultEntity {
         unique: false,
     })
     password: string;
-
-    @OneToMany(() => ProductEntity, product => product.created_by, { nullable: false, cascade: false })
-    products_created: ProductEntity[];
 }
