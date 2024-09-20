@@ -2,7 +2,7 @@ import { Body, Controller, Get, Post, Query } from "@nestjs/common";
 import { DefaultController } from "../../abstract/controller/default.controller.abstract";
 import { UserService } from "../user/user.service";
 import { AuthService } from "../auth/auth.service";
-import { CreateProductDto } from "./dto-request/create-product-request.dto";
+import { CreateProductRequestDto } from "./dto-request/create-product-request.dto";
 import { Result } from "oxide.ts";
 import { ProductEntity } from "./product.entity";
 import { Exception } from "../../utils/exception";
@@ -25,7 +25,7 @@ export class ProductController extends DefaultController {
 
     @Post()
     public async createProduct(
-        @Body() dto: CreateProductDto,
+        @Body() dto: CreateProductRequestDto,
         user: UserEntity
     ): Promise<ProductResponseDto> {
         const res: Result<ProductEntity, Exception> = await this.productService.create(user, dto);

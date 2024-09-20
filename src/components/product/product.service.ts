@@ -2,7 +2,7 @@ import { DefaultService } from "../../abstract/service/default.service";
 import { ProductEntity } from "./product.entity";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { CreateProductDto } from "./dto-request/create-product-request.dto";
+import { CreateProductRequestDto } from "./dto-request/create-product-request.dto";
 import { UserEntity } from "../user/user.entity";
 import { Err, Option, Result } from "oxide.ts";
 import { Exception } from "../../utils/exception";
@@ -22,7 +22,7 @@ export class ProductService extends DefaultService<ProductEntity> {
 
     public async create(
         user: UserEntity,
-        dto: CreateProductDto
+        dto: CreateProductRequestDto
     ): Promise<Result<ProductEntity, Exception>> {
         const res: Result<Option<DiscordServerEntity>, Exception> = await this.discordServerService.fetch(dto.server);
 
