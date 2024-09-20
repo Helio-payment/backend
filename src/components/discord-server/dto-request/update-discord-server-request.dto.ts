@@ -10,5 +10,5 @@ export class UpdateDiscordServerRequestDto {
     @IsOptional()
     @IsString()
     @IsUrl()
-    paypal_url?: string;
+    paypal_link?: string;
 }
