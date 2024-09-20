@@ -26,8 +26,6 @@ export class ProductService extends DefaultService<ProductEntity> {
 
         if (res.isErr())
             return res;
-        if (res.unwrap().isNone())
-            return Err(new Exception(HttpStatus.NOT_FOUND, ["discord server not found"]));
         return this.saveOne(new ProductEntity({
             name: dto.name,
             price: dto.price,

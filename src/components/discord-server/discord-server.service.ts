@@ -4,9 +4,11 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { FilterDiscordServerRequestDto } from "./dto-request/filter-discord-server-request.dto";
 import { Exception } from "../../utils/exception";
-import { Option, Result } from "oxide.ts";
+import { Err, Option, Result } from "oxide.ts";
 import { CreateDiscordServerRequestDto } from "./dto-request/create-discord-server-request.dto";
 import { FetchDiscordServerRequestDto, FetchDiscordServerTypeEnum } from "./dto-request/fetch-discord-server-request.dto";
+import { UpdateDiscordServerRequestDto } from "./dto-request/update-discord-server-request.dto";
+import { HttpStatus } from "@nestjs/common";
 
 export class DiscordServerService extends DefaultService<DiscordServerEntity> {
     public constructor(
@@ -39,5 +41,21 @@ export class DiscordServerService extends DefaultService<DiscordServerEntity> {
             discord_id: dto.discord_id,
             paypal_link: dto.paypal_link ?? undefined
         }))
+    }
+
+    public async update(dto: UpdateDiscordServerRequestDto): Promise<Result<DiscordServerEntity, Exception>> {
+        const { discord, ...other } = dto;
+        const res: Result<Option<DiscordServerEntity>, Exception> = await this.fetch(discord);
+
+        if (res.isErr())
+            return res;
+        if (res.unwrap().isNone())
+            return Err(new Exception(HttpStatus.NOT_FOUND, ["discord not found"]));
+
+        const discordEntity: DiscordServerEntity = res.unwrap().unwrap();
+
+        Object.assign(discordEntity, dto);
+
+        return this.saveOne(discordEntity);
     }
 }

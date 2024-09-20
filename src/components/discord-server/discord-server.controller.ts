@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Headers, HttpStatus, Param, Post, Query } from "@nestjs/common";
+import { Body, Controller, Get, Headers, HttpStatus, Param, Post, Put, Query } from "@nestjs/common";
 import { DefaultController } from "../../abstract/controller/default.controller.abstract";
 import { DiscordServerService } from "./discord-server.service";
 import { None, Ok, Option, Result } from "oxide.ts";
@@ -12,6 +12,7 @@ import { FilterDiscordServerResponseDto } from "./dto-response/filter-discord-se
 import { plainToInstance } from "class-transformer";
 import { DiscordServerResponseDto } from "./dto-response/discord-server-response.dto";
 import { FetchDiscordServerTypeEnum } from "./dto-request/fetch-discord-server-request.dto";
+import { UpdateDiscordServerRequestDto } from "./dto-request/update-discord-server-request.dto";
 
 @Controller("discord_server")
 export class DiscordServerController extends DefaultController {
@@ -58,11 +59,21 @@ export class DiscordServerController extends DefaultController {
     public async createDiscordServer(
         @Body() dto: CreateDiscordServerRequestDto
     ): Promise<DiscordServerResponseDto> {
-        this.logger.debug("dto " + JSON.stringify(dto));
         const res: Result<DiscordServerEntity, Exception> = await this.discordService.create(dto)
 
         if (res.isErr())
             throw res.unwrapErr().toHttpException();
+        return plainToInstance(DiscordServerResponseDto, res.unwrap());
+    }
+
+    @Put("")
+    public async updateDiscordServer(
+        @Body() dto: UpdateDiscordServerRequestDto
+    ): Promise<DiscordServerResponseDto> {
+        const res: Result<DiscordServerEntity, Exception> = await this.discordService.update(dto);
+
+        if (res.isErr())
+            throw res.unwrapErr().toHttpException()
         return plainToInstance(DiscordServerResponseDto, res.unwrap());
     }
 }
