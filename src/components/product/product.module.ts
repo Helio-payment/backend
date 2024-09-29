@@ -6,15 +6,18 @@ import { UserModule } from "../user/user.module";
 import { AuthModule } from "../auth/auth.module";
 import { ProductController } from "./product.controller";
 import { DiscordServerModule } from "../discord-server/discord-server.module";
+import { DiscordRolesProductsModule } from "./discord/roles/discord-roles-products.module";
 
 @Module({
     imports: [
         TypeOrmModule.forFeature([ProductEntity]),
         UserModule,
         AuthModule,
-        DiscordServerModule
+        DiscordServerModule,
+        DiscordRolesProductsModule
     ],
     providers: [ProductService],
-    controllers: [ProductController]
+    controllers: [ProductController],
+    exports: [DiscordRolesProductsModule]
 })
 export class ProductModule {}

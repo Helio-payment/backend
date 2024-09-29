@@ -1,0 +1,29 @@
+import { IsDefined, IsEnum, IsOptional, IsString, IsUUID } from "class-validator";
+import { AbstractFilterRequestDto } from "src/abstract/dto-request/filter-request.dto.abstract";
+
+export enum FilterDiscordRolesProductEnum {
+    UUID = "uuid",
+    EXPIRES_AT = "expiresAt"
+}
+
+export class FilterDiscordRolesProductRequestDto extends AbstractFilterRequestDto {
+    @IsOptional()
+    @IsEnum(FilterDiscordRolesProductEnum)
+    order_column: FilterDiscordRolesProductEnum = FilterDiscordRolesProductEnum.UUID;
+
+    @IsOptional()
+    @IsUUID('4')
+    uuid: string;
+
+    @IsOptional()
+    @IsString()
+    role_name: string;
+
+    @IsOptional()
+    @IsString()
+    user_id: string;
+
+    @IsOptional()
+    @IsString()
+    guild_id: string;
+}

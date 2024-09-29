@@ -1,5 +1,6 @@
 import { AbstractDefaultEntity } from "../../abstract/entity/default.entity.abstract";
 import { Column, Entity, OneToMany } from "typeorm";
+import { DiscordRoleProductEntity } from "../product/discord/roles/discord-roles-products.entity";
 
 export interface UserEntityInterface {
     is_admin?: boolean;
