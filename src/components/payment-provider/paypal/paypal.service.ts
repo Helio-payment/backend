@@ -15,6 +15,9 @@ export class PaypalService extends AbstractPaymentProvider {
                 amount: {
                     currency_code: "USD",
                     value: price.toString()
+                },
+                payee: {
+                    email_address: "sb-ksvkr32713779@business.example.com"
                 }
             }]
         }
