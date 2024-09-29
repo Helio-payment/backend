@@ -10,6 +10,7 @@ async function bootstrap() {
 
     Logger.log(`Starting payment service on port ${process.env.PORT}`, 'Bootstrap');
     if (process.env.HTTPS === "true") {
+        Logger.log("Starting in https");
         const httpsOptions = {
             key: fs.readFileSync(`${process.env.HTTPS_CERTIFICATES}/private-key.pem`),
             cert: fs.readFileSync(`${process.env.HTTPS_CERTIFICATES}/public-certificate.pem`),
