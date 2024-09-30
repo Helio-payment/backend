@@ -13,7 +13,7 @@ export const PRODUCT_ROUTES: ProductRoutesInterface = {
     CREATE: {
         is_admin: false,
         method: "POST",
-        name: "create product",
+        name: "product",
         req_type: CreateProductRequestDto,
         res_type: ProductResponseDto,
         sign: true,
@@ -21,8 +21,8 @@ export const PRODUCT_ROUTES: ProductRoutesInterface = {
     },
     GET_PRODUCTS: {
         is_admin: false,
-        method: "POST",
-        name: "create product",
+        method: "GET",
+        name: "product",
         req_type: FilterProductRequestDto,
         res_type: FilterProductResponseDto,
         sign: true,
