@@ -1,4 +1,5 @@
-import { Exclude, Expose } from "class-transformer";
+import { Exclude, Expose, Type } from "class-transformer";
+import { DiscordServerResponseDto } from "src/components/discord-server/dto-response/discord-server-response.dto";
 
 @Exclude()
 export class ProductResponseDto {
@@ -6,8 +7,9 @@ export class ProductResponseDto {
     uuid: string;
 
     @Expose()
-    price: number;
+    type: string;
 
     @Expose()
-    name: string;
+    @Type(() => DiscordServerResponseDto)
+    server: DiscordServerResponseDto;
 }

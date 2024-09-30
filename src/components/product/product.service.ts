@@ -11,6 +11,8 @@ import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 import { HttpStatus } from "@nestjs/common";
 import { FilterProductRequestDto } from "./dto-request/filter-product-request.dto";
 import { FetchDiscordServerTypeEnum } from "../discord-server/dto-request/fetch-discord-server-request.dto";
+import { FetchProductRequestDto } from "./dto-request/fetch-product-request.dto";
+import { ProductEnum } from "src/enum/product.enum";
 
 export class ProductService extends DefaultService<ProductEntity> {
     public constructor(
@@ -24,15 +26,31 @@ export class ProductService extends DefaultService<ProductEntity> {
         user: UserEntity,
         dto: CreateProductRequestDto
     ): Promise<Result<ProductEntity, Exception>> {
-        const res: Result<Option<DiscordServerEntity>, Exception> = await this.discordServerService.fetch(dto.server);
+        const discordRes: Result<Option<DiscordServerEntity>, Exception> = await this.discordServerService.fetchOne(dto.server);
 
-        if (res.isErr())
-            return res;
+        if (discordRes.isErr())
+            return discordRes;
+        if (discordRes.unwrap().isNone())
+            return Err(new Exception(HttpStatus.NOT_FOUND, ["discord server not found"]));
+
+        const productRes: Result<Option<ProductEntity>, Exception> = await this.findOne({
+            where: {
+                server: {
+                    uuid: dto.server.type === FetchDiscordServerTypeEnum.UUID ? dto.server.value : undefined,
+                    discord_id: dto.server.type === FetchDiscordServerTypeEnum.SERVER_ID ? dto.server.value : undefined,
+                },
+                type: ProductEnum.DISCORD_ROLE
+            }
+        })
+
+        if (productRes.isErr())
+            return productRes;
+        if (productRes.unwrap().isSome())
+            return Err(new Exception(HttpStatus.BAD_REQUEST, ["the product already exists"]));
+
         return this.saveOne(new ProductEntity({
-            name: dto.name,
-            price: dto.price,
-            created_by: user,
-            server: res.unwrap().unwrap()
+            type: dto.type,
+            server: discordRes.unwrap().unwrap()
         }));
     }
 
@@ -44,7 +62,22 @@ export class ProductService extends DefaultService<ProductEntity> {
                     discord_id: dto.discord_server.type === FetchDiscordServerTypeEnum.SERVER_ID ? dto.discord_server.value : undefined
                 }
             },
+            relations: {
+                server: true
+            },
             ...this.formatFilterRequest(dto)
+        })
+    }
+
+    public async fetchOne(dto: FetchProductRequestDto): Promise<Result<Option<ProductEntity>, Exception>> {
+        return this.findOne({
+            where: {
+                type: dto.type,
+                server: {
+                    uuid: dto.server.type === FetchDiscordServerTypeEnum.UUID ? dto.server.value : undefined,
+                    discord_id: dto.server.type === FetchDiscordServerTypeEnum.SERVER_ID ? dto.server.value : undefined,
+                }
+            }
         })
     }
 }

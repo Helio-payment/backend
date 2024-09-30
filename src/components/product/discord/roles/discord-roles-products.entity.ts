@@ -1,23 +1,22 @@
 import { AbstractDefaultEntity } from "../../../../abstract/entity/default.entity.abstract";
-import { DiscordServerEntity } from "../../../discord-server/discord-server.entity";
-import { Column, Entity, ManyToOne } from "typeorm";
+import { Column, Entity, ManyToOne, OneToOne } from "typeorm";
+import { ProductEntity } from "../../product.entity";
+import { DiscordServerEntity } from "src/components/discord-server/discord-server.entity";
 
 export interface DiscordRoleProductEntityInterface {
-    guildId: string;
-    userId: string;
-    roleName: string;
-    expiresAt: Date;
+    role_name: string;
+    price: number;
+    duration: number;
+    product: ProductEntity;
+    server: DiscordServerEntity;
 }
 
 @Entity("discord_roles_products")
 export class DiscordRoleProductEntity extends AbstractDefaultEntity {
-    @Column({
-        nullable: false,
-        unique: false,
-        type: "varchar",
-        length: 255
-    })
-    user_id: string;
+    public constructor(data: DiscordRoleProductEntityInterface) {
+        super();
+        Object.assign(this, data);
+    }
 
     @Column({
         nullable: false,
@@ -30,10 +29,20 @@ export class DiscordRoleProductEntity extends AbstractDefaultEntity {
     @Column({
         nullable: false,
         unique: false,
-        type: "date"
+        type: "float"
     })
-    expires_at: Date;
+    price: number;
 
-    @ManyToOne(() => DiscordServerEntity, server => server.discord_roles, { nullable: false, cascade: false })
-    discord_server: DiscordServerEntity;
+    @Column({
+        nullable: false,
+        unique: false,
+        type: "float"
+    })
+    duration: number; // minutes
+
+    @ManyToOne(() => ProductEntity, product => product.discord_roles, { nullable: false })
+    product: ProductEntity;
+
+    @ManyToOne(() => DiscordServerEntity, server => server.discord_roles, { nullable: false })
+    server: DiscordServerEntity;
 }

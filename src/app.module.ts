@@ -7,6 +7,7 @@ import { AuthModule } from './components/auth/auth.module';
 import { join } from 'path';
 import { ProductModule } from './components/product/product.module';
 import { DonateModule } from './components/donate/donate.module';
+import { DiscordRolesProductsModule } from './components/product/discord/roles/discord-roles-products.module';
 
 @Module({
     imports: [
@@ -26,6 +27,7 @@ import { DonateModule } from './components/donate/donate.module';
             inject: [ConfigService],
         }),
         DiscordServerModule,
+        DiscordRolesProductsModule,
         UserModule,
         AuthModule,
         ProductModule,

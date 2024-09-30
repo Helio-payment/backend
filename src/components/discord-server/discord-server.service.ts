@@ -28,7 +28,7 @@ export class DiscordServerService extends DefaultService<DiscordServerEntity> {
         })
     }
 
-    public fetch(dto: FetchDiscordServerRequestDto): Promise<Result<Option<DiscordServerEntity>, Exception>> {
+    public fetchOne(dto: FetchDiscordServerRequestDto): Promise<Result<Option<DiscordServerEntity>, Exception>> {
         return this.findOne({
             where: {
                 uuid: dto.type === FetchDiscordServerTypeEnum.UUID ? dto.value : undefined,
@@ -45,7 +45,7 @@ export class DiscordServerService extends DefaultService<DiscordServerEntity> {
     }
 
     public async setup(dto: SetupDiscordServerRequestDto): Promise<Result<DiscordServerEntity, Exception>> {
-        const res: Result<Option<DiscordServerEntity>, Exception> = await this.fetch({
+        const res: Result<Option<DiscordServerEntity>, Exception> = await this.fetchOne({
             type: FetchDiscordServerTypeEnum.SERVER_ID,
             value: dto.discord_id
         });
@@ -61,7 +61,7 @@ export class DiscordServerService extends DefaultService<DiscordServerEntity> {
 
     public async update(dto: UpdateDiscordServerRequestDto): Promise<Result<DiscordServerEntity, Exception>> {
         const { discord, ...other } = dto;
-        const res: Result<Option<DiscordServerEntity>, Exception> = await this.fetch(discord);
+        const res: Result<Option<DiscordServerEntity>, Exception> = await this.fetchOne(discord);
 
         if (res.isErr())
             return res;

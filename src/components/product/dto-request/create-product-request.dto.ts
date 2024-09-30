@@ -1,19 +1,14 @@
 import { Type } from "class-transformer";
-import { IsDefined, IsNotEmpty, IsNumber, IsString, Min } from "class-validator";
+import { IsDefined, IsEnum, IsNotEmpty, IsNumber, IsString, Min } from "class-validator";
 import { FetchDiscordServerRequestDto } from "../../discord-server/dto-request/fetch-discord-server-request.dto";
+import { ProductEnum } from "src/enum/product.enum";
 
 export class CreateProductRequestDto {
     @IsDefined()
-    @IsString()
-    @IsNotEmpty()
-    name: string;
-
-    @IsDefined()
-    @IsNumber()
-    @Min(1)
-    price: number;
-
-    @IsDefined()
     @Type(() => FetchDiscordServerRequestDto)
     server: FetchDiscordServerRequestDto;
+
+    @IsDefined()
+    @IsEnum(ProductEnum)
+    type: ProductEnum;
 }

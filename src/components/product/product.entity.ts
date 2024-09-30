@@ -1,12 +1,11 @@
 import { AbstractDefaultEntity } from "../../abstract/entity/default.entity.abstract";
-import { Column, Entity, ManyToOne } from "typeorm";
+import { Column, Entity, ManyToOne, OneToMany } from "typeorm";
+import { ProductEnum } from "src/enum/product.enum";
+import { DiscordRoleProductEntity } from "./discord/roles/discord-roles-products.entity";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";
-import { UserEntity } from "../user/user.entity";
 
 export interface ProductEntityInterface {
-    price: number;
-    name: string;
-    created_by: UserEntity;
+    type: ProductEnum;
     server: DiscordServerEntity;
 }
 
@@ -18,19 +17,16 @@ export class ProductEntity extends AbstractDefaultEntity {
     }
 
     @Column({
-        nullable: false,
         unique: false,
-        type: "float"
-    })
-    price: number;
-
-    @Column({
-        type: "varchar",
         nullable: false,
-        unique: false
+        type: "enum",
+        enum: ProductEnum
     })
-    name: string;
+    type: ProductEnum;
 
-    @ManyToOne(() => DiscordServerEntity, server => server.products, { nullable: false, cascade: false })
+    @OneToMany(() => DiscordRoleProductEntity, role => role.product, { nullable: true, cascade: true })
+    discord_roles: DiscordRoleProductEntity[];
+
+    @ManyToOne(() => DiscordServerEntity, server => server.products)
     server: DiscordServerEntity;
 }

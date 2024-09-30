@@ -14,10 +14,9 @@ import { DiscordRolesProductsModule } from "./discord/roles/discord-roles-produc
         UserModule,
         AuthModule,
         DiscordServerModule,
-        DiscordRolesProductsModule
     ],
     providers: [ProductService],
     controllers: [ProductController],
-    exports: [DiscordRolesProductsModule]
+    exports: [ProductService]
 })
 export class ProductModule {}

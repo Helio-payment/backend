@@ -44,7 +44,7 @@ export class DiscordServerController extends DefaultController {
         @Param("id") id: string,
         @Query("type") type: string
     ): Promise<DiscordServerResponseDto> {
-        const res: Result<Option<DiscordServerEntity>, Exception> = await this.discordService.fetch({
+        const res: Result<Option<DiscordServerEntity>, Exception> = await this.discordService.fetchOne({
             type: type === FetchDiscordServerTypeEnum.SERVER_ID ? FetchDiscordServerTypeEnum.SERVER_ID : FetchDiscordServerTypeEnum.UUID,
             value: id
         })

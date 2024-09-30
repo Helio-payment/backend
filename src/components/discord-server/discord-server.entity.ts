@@ -34,9 +34,6 @@ export class DiscordServerEntity extends AbstractDefaultEntity {
     })
     paypal_link?: string;
 
-    @OneToMany(() => ProductEntity, product => product.server, { cascade: true })
-    products: ProductEntity[];
-
     @Column({
         type: "enum",
         enum: RoleEnum,
@@ -46,6 +43,9 @@ export class DiscordServerEntity extends AbstractDefaultEntity {
     })
     role: RoleEnum;
 
-    @OneToMany(() => DiscordRoleProductEntity, server => server.discord_server, { nullable: false, cascade: true })
-    discord_roles: DiscordRoleProductEntity;
+    @OneToMany(() => ProductEntity, product => product.server, { cascade: true })
+    products: ProductEntity[];
+
+    @OneToMany(() => DiscordRoleProductEntity, role => role.server, { cascade: true })
+    discord_roles: DiscordServerEntity;
 }
