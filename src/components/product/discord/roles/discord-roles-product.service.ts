@@ -12,6 +12,7 @@ import { ProductEntity } from "../../product.entity";
 import { ProductEnum } from "../../../../enum/product.enum";
 import { DiscordServerEntity } from "../../../discord-server/discord-server.entity";
 import { DiscordServerService } from "../../../discord-server/discord-server.service";
+import { FetchDiscordRolesProductRequestDto, FetchDiscordRolesProductType } from "./dto-request/fetch-discord-roles-product-request.dto";
 
 @Injectable()
 export class DiscordRolesProductService extends DefaultService<DiscordRoleProductEntity> {
@@ -30,6 +31,15 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
         return this.findManyAndCount({
             where: data,
             ...this.formatFilterRequest(dto)
+        })
+    }
+
+    public async fetch(dto: FetchDiscordRolesProductRequestDto): Promise<Result<Option<DiscordRoleProductEntity>, Exception>> {
+        return this.findOne({
+            where: {
+                role_name: dto.type === FetchDiscordRolesProductType.NAME ? dto.value : undefined,
+                uuid: dto.type === FetchDiscordRolesProductType.UUID ? dto.value : undefined,
+            }
         })
     }
 
