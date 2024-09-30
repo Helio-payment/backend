@@ -1,11 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import { DefaultService } from "src/abstract/service/default.service";
+import { DefaultService } from "../../../../abstract/service/default.service";
 import { DiscordRoleProductEntity } from "./discord-roles-products.entity";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { FilterDiscordRolesProductRequestDto } from "./dto-request/filter-discord-roles-products-request.dto";
 import { Result } from "oxide.ts";
-import { Exception } from "src/utils/exception";
+import { Exception } from "../../../../utils/exception";
 
 @Injectable()
 export class DiscordRolesProductService extends DefaultService<DiscordRoleProductEntity> {

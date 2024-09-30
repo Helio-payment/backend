@@ -1,5 +1,5 @@
-import { IsDefined, IsEnum, IsOptional, IsString, IsUUID } from "class-validator";
-import { AbstractFilterRequestDto } from "src/abstract/dto-request/filter-request.dto.abstract";
+import { IsEnum, IsOptional, IsString, IsUUID } from "class-validator";
+import { AbstractFilterRequestDto } from "../../../../../abstract/dto-request/filter-request.dto.abstract";
 
 export enum FilterDiscordRolesProductEnum {
     UUID = "uuid",
