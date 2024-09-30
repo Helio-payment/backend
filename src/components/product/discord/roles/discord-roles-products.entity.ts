@@ -1,5 +1,5 @@
 import { AbstractDefaultEntity } from "../../../../abstract/entity/default.entity.abstract";
-import { DiscordServerEntity } from "src/components/discord-server/discord-server.entity";
+import { DiscordServerEntity } from "../../../discord-server/discord-server.entity";
 import { Column, Entity, ManyToOne } from "typeorm";
 
 export interface DiscordRoleProductEntityInterface {
