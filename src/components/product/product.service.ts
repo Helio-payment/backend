@@ -12,7 +12,7 @@ import { HttpStatus } from "@nestjs/common";
 import { FilterProductRequestDto } from "./dto-request/filter-product-request.dto";
 import { FetchDiscordServerTypeEnum } from "../discord-server/dto-request/fetch-discord-server-request.dto";
 import { FetchProductRequestDto } from "./dto-request/fetch-product-request.dto";
-import { ProductEnum } from "src/enum/product.enum";
+import { ProductEnum } from "../../enum/product.enum";
 
 export class ProductService extends DefaultService<ProductEntity> {
     public constructor(

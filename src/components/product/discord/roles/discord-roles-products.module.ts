@@ -6,7 +6,7 @@ import { AuthModule } from "../../../auth/auth.module";
 import { DiscordRolesProductsController } from "./discord-roles-product.controller";
 import { DiscordRolesProductService } from "./discord-roles-product.service";
 import { ProductModule } from "../../product.module";
-import { DiscordServerModule } from "src/components/discord-server/discord-server.module";
+import { DiscordServerModule } from "../../../discord-server/discord-server.module";
 
 @Module({
     imports: [

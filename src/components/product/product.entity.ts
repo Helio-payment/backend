@@ -1,6 +1,6 @@
 import { AbstractDefaultEntity } from "../../abstract/entity/default.entity.abstract";
 import { Column, Entity, ManyToOne, OneToMany } from "typeorm";
-import { ProductEnum } from "src/enum/product.enum";
+import { ProductEnum } from "../../enum/product.enum";
 import { DiscordRoleProductEntity } from "./discord/roles/discord-roles-products.entity";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 

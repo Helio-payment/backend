@@ -9,9 +9,9 @@ import { Exception } from "../../../../utils/exception";
 import { CreateDiscordRolesProductRequestDto } from "./dto-request/create-discord-roles-products-request.dto";
 import { ProductService } from "../../product.service";
 import { ProductEntity } from "../../product.entity";
-import { ProductEnum } from "src/enum/product.enum";
-import { DiscordServerEntity } from "src/components/discord-server/discord-server.entity";
-import { DiscordServerService } from "src/components/discord-server/discord-server.service";
+import { ProductEnum } from "../../../../enum/product.enum";
+import { DiscordServerEntity } from "../../../discord-server/discord-server.entity";
+import { DiscordServerService } from "../../../discord-server/discord-server.service";
 
 @Injectable()
 export class DiscordRolesProductService extends DefaultService<DiscordRoleProductEntity> {

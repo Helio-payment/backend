@@ -1,4 +1,4 @@
-import { RouteConfig, RoutesConfig } from "src/utils/communication.types";
+import { RouteConfig, RoutesConfig } from "../../../../utils/communication.types";
 import { CreateDiscordRolesProductRequestDto } from "./dto-request/create-discord-roles-products-request.dto";
 import { DiscordRoleProductResponseDto } from "./dto-response/discord-role-product-response.dto";
 import { FilterDiscordRolesProductRequestDto } from "./dto-request/filter-discord-roles-products-request.dto";
