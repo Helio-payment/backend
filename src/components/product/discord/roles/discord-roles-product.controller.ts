@@ -11,7 +11,7 @@ import { plainToInstance } from "class-transformer";
 import { CreateDiscordRolesProductRequestDto } from "./dto-request/create-discord-roles-products-request.dto";
 import { DiscordRoleProductResponseDto } from "./dto-response/discord-role-product-response.dto";
 import { FilterDiscordRolesProductResponseDto } from "./dto-response/filter-discord-roles-products-response.dto";
-import { FetchDiscordServerTypeEnum } from "src/components/discord-server/dto-request/fetch-discord-server-request.dto";
+import { FetchDiscordServerTypeEnum } from "../../../discord-server/dto-request/fetch-discord-server-request.dto";
 import { FetchDiscordRolesProductType } from "./dto-request/fetch-discord-roles-product-request.dto";
 
 @Controller("/product/discord/roles")

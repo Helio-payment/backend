@@ -3,7 +3,7 @@ import { CreateDiscordRolesProductRequestDto } from "./dto-request/create-discor
 import { DiscordRoleProductResponseDto } from "./dto-response/discord-role-product-response.dto";
 import { FilterDiscordRolesProductRequestDto } from "./dto-request/filter-discord-roles-products-request.dto";
 import { FilterProductResponseDto } from "../../dto-response/filter-product-response.dto";
-import { FetchDiscordServerRequestDto } from "src/components/discord-server/dto-request/fetch-discord-server-request.dto";
+import { FetchDiscordServerRequestDto } from "../../../discord-server/dto-request/fetch-discord-server-request.dto";
 
 interface DiscordRolesProductRoutesInterface extends RoutesConfig {
     CREATE: RouteConfig<CreateDiscordRolesProductRequestDto, DiscordRoleProductResponseDto>;
