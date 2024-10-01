@@ -11,21 +11,21 @@ export enum FilterDiscordRolesProductEnum {
 export class FilterDiscordRolesProductRequestDto extends AbstractFilterRequestDto {
     @IsOptional()
     @IsEnum(FilterDiscordRolesProductEnum)
-    order_column: FilterDiscordRolesProductEnum = FilterDiscordRolesProductEnum.UUID;
+    order_column?: FilterDiscordRolesProductEnum = FilterDiscordRolesProductEnum.UUID;
 
     @IsOptional()
     @IsUUID('4')
-    uuid: string;
+    uuid?: string;
 
     @IsOptional()
     @IsString()
-    role_name: string;
+    role_name?: string;
 
     @IsOptional()
     @IsString()
-    user_id: string;
+    user_id?: string;
 
     @IsOptional()
     @Type(() => FilterDiscordServerRequestDto)
-    server: FilterDiscordServerRequestDto;
+    server?: FilterDiscordServerRequestDto;
 }
