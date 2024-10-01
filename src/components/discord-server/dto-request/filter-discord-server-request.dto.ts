@@ -5,9 +5,20 @@ export enum FilterDiscordServerEnum {
     UUID = "uuid"
 }
 
+export class FilterDiscordServerRequestData {
+    @IsUUID("4")
+    @IsOptional()
+    uuid?: string;
+
+    @IsString()
+    @IsOptional()
+    discord_id?: string;
+}
+
 export class FilterDiscordServerRequestDto extends AbstractFilterRequestDto {
     @IsEnum(FilterDiscordServerEnum)
-    order_column: FilterDiscordServerEnum = FilterDiscordServerEnum.UUID;
+    @IsOptional()
+    order_column?: FilterDiscordServerEnum = FilterDiscordServerEnum.UUID;
 
     @IsUUID("4")
     @IsOptional()
