@@ -1,5 +1,6 @@
 import { IsEnum, IsOptional, IsString, IsUUID } from "class-validator";
 import { AbstractFilterRequestDto } from "../../../../../abstract/dto-request/filter-request.dto.abstract";
+import { Type } from "class-transformer";
 
 export enum FilterDiscordRolesProductEnum {
     UUID = "uuid",
@@ -24,6 +25,6 @@ export class FilterDiscordRolesProductRequestDto extends AbstractFilterRequestDt
     user_id: string;
 
     @IsOptional()
-    @IsString()
-    guild_id: string;
+    @Type(() => FilterDiscordRolesProductRequestDto)
+    server: FilterDiscordRolesProductRequestDto;
 }
