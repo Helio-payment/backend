@@ -1,7 +1,7 @@
 import { IsEnum, IsOptional, IsString, IsUUID } from "class-validator";
 import { AbstractFilterRequestDto } from "../../../../../abstract/dto-request/filter-request.dto.abstract";
 import { Type } from "class-transformer";
-import { FilterDiscordServerRequestDto } from "src/components/discord-server/dto-request/filter-discord-server-request.dto";
+import { FilterDiscordServerRequestDto } from "../../../../discord-server/dto-request/filter-discord-server-request.dto";
 
 export enum FilterDiscordRolesProductEnum {
     UUID = "uuid",
