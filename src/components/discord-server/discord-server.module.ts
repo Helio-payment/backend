@@ -5,9 +5,10 @@ import { DiscordServerService as DiscordServerService } from "./discord-server.s
 import { DiscordServerController } from "./discord-server.controller";
 import { AuthModule } from "../auth/auth.module";
 import { UserModule } from "../user/user.module";
+import { StripeModule } from "../payment-provider/stripe/stripe.module";
 
 @Module({
-    imports: [TypeOrmModule.forFeature([DiscordServerEntity]), AuthModule, UserModule],
+    imports: [TypeOrmModule.forFeature([DiscordServerEntity]), AuthModule, UserModule, StripeModule],
     providers: [DiscordServerService],
     controllers: [DiscordServerController],
     exports: [DiscordServerService]

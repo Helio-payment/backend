@@ -1,8 +1,10 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import Stripe from 'stripe';
-import { AbstractPaymentProvider } from '../payment-provider.service';
-import { Ok, Result } from 'oxide.ts';
+import { AbstractPaymentProvider } from '../payment-provider.abstract';
+import { Err, Ok, Result } from 'oxide.ts';
 import { Exception } from '../../../utils/exception';
+import { ProductEntity } from 'src/components/product/product.entity';
+import { DiscordServerEntity } from 'src/components/discord-server/discord-server.entity';
 
 @Injectable()
 export class StripeService extends AbstractPaymentProvider {
@@ -14,7 +16,10 @@ export class StripeService extends AbstractPaymentProvider {
         this.stripe = new Stripe(process.env.STRIPE_PRIV_KEY as string);
     }
 
-    public async donateUrl(amount: number): Promise<Result<string, Exception>> {
+    public async donateUrl(discordServer: DiscordServerEntity, amount: number): Promise<Result<string, Exception>> {
+        if (!discordServer.stripe_id)
+            return Err(new Exception(HttpStatus.BAD_REQUEST, ["No stripe link"]));
+
         const stripePrice: Stripe.Response<Stripe.Price> = await this.stripe.prices.create({
             currency: 'usd',
             unit_amount: amount * 100,
@@ -33,5 +38,15 @@ export class StripeService extends AbstractPaymentProvider {
         })
 
         return Ok(session.url ?? "url is supposed to be here");
+    }
+
+    public async buy(discordServer: DiscordServerEntity, product: ProductEntity): Promise<Result<string, Exception>> {
+        return Err(new Exception(HttpStatus.INTERNAL_SERVER_ERROR, ["Not implemented"]));
+    }
+
+    public async setup(discordServer: DiscordServerEntity, stripe_id: string) {
+        const stripeAccount: Stripe.Response<Stripe.Account> = await this.stripe.accounts.create();
+
+        this.logger.verbose("=== account " + JSON.stringify(stripeAccount));
     }
 }

@@ -7,6 +7,7 @@ import { DiscordRoleProductEntity } from "../product/discord/roles/discord-roles
 export interface DiscordServerEntityInterface {
     discord_id: string;
     paypal_link?: string;
+    stripe_link?: string;
     products?: ProductEntity[];
     role?: RoleEnum
 }
@@ -33,6 +34,14 @@ export class DiscordServerEntity extends AbstractDefaultEntity {
         length: 255
     })
     paypal_link?: string;
+
+    @Column({
+        unique: false,
+        nullable: true,
+        type: "varchar",
+        length: 255
+    })
+    stripe_id?: string;
 
     @Column({
         type: "enum",
