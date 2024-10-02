@@ -49,4 +49,20 @@ export class StripeService extends AbstractPaymentProvider {
 
         this.logger.verbose("=== account " + JSON.stringify(stripeAccount));
     }
+
+    public async getOauth() {
+        return this.stripe.oauth.authorizeUrl({
+            client_id: "ca_QxObrQMAZ7iHWnrM6zUhG84MTKVk6MS4",
+            response_type: 'code'
+        });
+    }
+
+    public async verif() {
+        const response = await this.stripe.oauth.token({
+            grant_type: "authorization_code",
+            code: 'ca_QxObrQMAZ7iHWnrM6zUhG84MTKVk6MS4',
+        });
+
+        this.logger.log("token = " + JSON.stringify(response));
+    }
 }
