@@ -64,8 +64,9 @@ export class StripeService extends AbstractPaymentProvider {
             return Err(new Exception(HttpStatus.NOT_FOUND, ["Discord server not found"]));
         return Ok(this.stripe.oauth.authorizeUrl({
             client_id: process.env.STRIPE_CLIENT_ID ?? "",
-            redirect_uri: `https://helio-payment.com/stripe/server/verif?discord_server?${fetchDiscordRes.unwrap().unwrap().uuid}`,
+            redirect_uri: "https://helio-payment.com/stripe/server/verif?discord_server",
             response_type: 'code',
+            state: fetchDiscordRes.unwrap().unwrap().uuid
         }));
     }
 

@@ -35,7 +35,7 @@ export class StripeController extends DefaultController {
     @Get("/server/verif")
     public async verif(
         @Query("code") code: string,
-        @Query("discord_server") discord_server: string
+        @Query("state") discord_server: string
     ): Promise<string> {
         const res: Result<string, Exception> = await this.stripeService.endServerOauth(code, discord_server);
 
