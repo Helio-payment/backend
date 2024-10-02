@@ -10,12 +10,10 @@ import { FetchDiscordServerRequestDto, FetchDiscordServerTypeEnum } from "./dto-
 import { UpdateDiscordServerRequestDto } from "./dto-request/update-discord-server-request.dto";
 import { HttpStatus } from "@nestjs/common";
 import { SetupDiscordServerRequestDto } from "./dto-request/setup-discord-server-request.dto";
-import { StripeService } from "../payment-provider/stripe/stripe.service";
 
 export class DiscordServerService extends DefaultService<DiscordServerEntity> {
     public constructor(
         @InjectRepository(DiscordServerEntity) discordServerRepository: Repository<DiscordServerEntity>,
-        private stripeService: StripeService
     ) {
         super(DiscordServerService.name, discordServerRepository)
     }
@@ -74,10 +72,10 @@ export class DiscordServerService extends DefaultService<DiscordServerEntity> {
 
         Object.assign(discordEntity, dto);
 
-        if (dto.stripe_id) {
-            await this.stripeService.setup(discordEntity, dto.stripe_id)
-        }
-
         return this.saveOne(discordEntity);
+    }
+
+    public async save(server: DiscordServerEntity): Promise<Result<DiscordServerEntity, Exception>> {
+        return this.saveOne(server);
     }
 }

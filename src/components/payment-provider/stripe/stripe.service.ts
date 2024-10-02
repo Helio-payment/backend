@@ -1,17 +1,22 @@
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import Stripe from 'stripe';
 import { AbstractPaymentProvider } from '../payment-provider.abstract';
-import { Err, Ok, Result } from 'oxide.ts';
+import { Err, Ok, Option, Result } from 'oxide.ts';
 import { Exception } from '../../../utils/exception';
 import { ProductEntity } from 'src/components/product/product.entity';
 import { DiscordServerEntity } from 'src/components/discord-server/discord-server.entity';
+import { DiscordServerService } from 'src/components/discord-server/discord-server.service';
+import { CreateStripeOauthRequestDto } from './dto-request/create-stripe-oauth-request.dto';
+import { FetchDiscordServerTypeEnum } from 'src/components/discord-server/dto-request/fetch-discord-server-request.dto';
 
 @Injectable()
 export class StripeService extends AbstractPaymentProvider {
     private readonly stripe: Stripe;
     private logger: Logger = new Logger(StripeService.name);
 
-    public constructor() {
+    public constructor(
+        private discordServerService: DiscordServerService
+    ) {
         super();
         this.stripe = new Stripe(process.env.STRIPE_PRIV_KEY as string);
     }
@@ -50,19 +55,48 @@ export class StripeService extends AbstractPaymentProvider {
         this.logger.verbose("=== account " + JSON.stringify(stripeAccount));
     }
 
-    public async getOauth() {
-        return this.stripe.oauth.authorizeUrl({
-            client_id: "ca_QxObrQMAZ7iHWnrM6zUhG84MTKVk6MS4",
-            response_type: 'code'
-        });
+    public async getServerOauth(dto: CreateStripeOauthRequestDto): Promise<Result<string, Exception>> {
+        const fetchDiscordRes: Result<Option<DiscordServerEntity>, Exception> = await this.discordServerService.fetchOne(dto.discord_server);
+
+        if (fetchDiscordRes.isErr())
+            return fetchDiscordRes;
+        if (fetchDiscordRes.unwrap().isNone())
+            return Err(new Exception(HttpStatus.NOT_FOUND, ["Discord server not found"]));
+        return Ok(this.stripe.oauth.authorizeUrl({
+            client_id: process.env.STRIPE_CLIENT_ID ?? "",
+            redirect_uri: `https://helio-payment.com/stripe/server/verif?discord_server?${fetchDiscordRes.unwrap().unwrap().uuid}`,
+            response_type: 'code',
+        }));
     }
 
-    public async verif() {
+    public async endServerOauth(code: string, discordServerUuid: string): Promise<Result<string, Exception>> {
         const response = await this.stripe.oauth.token({
             grant_type: "authorization_code",
-            code: 'ca_QxObrQMAZ7iHWnrM6zUhG84MTKVk6MS4',
+            code,
+        });
+        const stripeUserId: string | undefined = response.stripe_user_id;
+
+        if (!stripeUserId)
+            return Err(new Exception(HttpStatus.INTERNAL_SERVER_ERROR, ["No stripe user id"]));
+
+        const fetchDiscordRes: Result<Option<DiscordServerEntity>, Exception> = await this.discordServerService.fetchOne({
+            type: FetchDiscordServerTypeEnum.UUID,
+            value: discordServerUuid
         });
 
-        this.logger.log("token = " + JSON.stringify(response));
+        if (fetchDiscordRes.isErr())
+            return fetchDiscordRes;
+        if (fetchDiscordRes.unwrap().isNone())
+            return Err(new Exception(HttpStatus.NOT_FOUND, ["Discord server not found"]));
+
+        const discord: DiscordServerEntity = fetchDiscordRes.unwrap().unwrap();
+
+        discord.stripe_id = stripeUserId;
+
+        const updateRes: Result<DiscordServerEntity, Exception> = await this.discordServerService.save(discord);
+
+        if (updateRes.isErr())
+            return updateRes;
+        return Ok("ok");
     }
 }

@@ -11,8 +11,4 @@ export class UpdateDiscordServerRequestDto {
     @IsString()
     @IsUrl()
     paypal_link?: string;
-
-    @IsOptional()
-    @IsString()
-    stripe_id?: string;
 }
