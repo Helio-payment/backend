@@ -3,11 +3,11 @@ import Stripe from 'stripe';
 import { AbstractPaymentProvider } from '../payment-provider.abstract';
 import { Err, Ok, Option, Result } from 'oxide.ts';
 import { Exception } from '../../../utils/exception';
-import { ProductEntity } from 'src/components/product/product.entity';
-import { DiscordServerEntity } from 'src/components/discord-server/discord-server.entity';
-import { DiscordServerService } from 'src/components/discord-server/discord-server.service';
+import { DiscordServerEntity } from '../../discord-server/discord-server.entity';
+import { DiscordServerService } from '../../discord-server/discord-server.service';
 import { CreateStripeOauthRequestDto } from './dto-request/create-stripe-oauth-request.dto';
-import { FetchDiscordServerTypeEnum } from 'src/components/discord-server/dto-request/fetch-discord-server-request.dto';
+import { FetchDiscordServerTypeEnum } from '../../discord-server/dto-request/fetch-discord-server-request.dto';
+import { DiscordRoleProductEntity } from '../../product/discord/roles/discord-roles-products.entity';
 
 @Injectable()
 export class StripeService extends AbstractPaymentProvider {
@@ -45,7 +45,7 @@ export class StripeService extends AbstractPaymentProvider {
         return Ok(session.url ?? "url is supposed to be here");
     }
 
-    public async buy(discordServer: DiscordServerEntity, product: ProductEntity): Promise<Result<string, Exception>> {
+    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity): Promise<Result<string, Exception>> {
         return Err(new Exception(HttpStatus.INTERNAL_SERVER_ERROR, ["Not implemented"]));
     }
 

@@ -10,6 +10,8 @@ import { FetchDiscordServerRequestDto, FetchDiscordServerTypeEnum } from "./dto-
 import { UpdateDiscordServerRequestDto } from "./dto-request/update-discord-server-request.dto";
 import { HttpStatus } from "@nestjs/common";
 import { SetupDiscordServerRequestDto } from "./dto-request/setup-discord-server-request.dto";
+import { ProductEntity } from "../product/product.entity";
+import { ProductEnum } from "src/enum/product.enum";
 
 export class DiscordServerService extends DefaultService<DiscordServerEntity> {
     public constructor(
@@ -40,7 +42,10 @@ export class DiscordServerService extends DefaultService<DiscordServerEntity> {
     public create(dto: CreateDiscordServerRequestDto): Promise<Result<DiscordServerEntity, Exception>> {
         return this.saveOne(new DiscordServerEntity({
             discord_id: dto.discord_id,
-            paypal_link: dto.paypal_link ?? undefined
+            paypal_link: dto.paypal_link ?? undefined,
+            products: [new ProductEntity({
+                type: ProductEnum.DISCORD_ROLE
+            })]
         }))
     }
 

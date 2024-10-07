@@ -34,7 +34,7 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
         })
     }
 
-    public async fetch(dto: FetchDiscordRolesProductRequestDto): Promise<Result<Option<DiscordRoleProductEntity>, Exception>> {
+    public async fetchOne(dto: FetchDiscordRolesProductRequestDto): Promise<Result<Option<DiscordRoleProductEntity>, Exception>> {
         return this.findOne({
             where: {
                 role_name: dto.type === FetchDiscordRolesProductType.NAME ? dto.value : undefined,

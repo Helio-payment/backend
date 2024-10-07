@@ -43,7 +43,7 @@ export class DiscordRolesProductsController extends DefaultController {
         @Param("server") server_id: string,
         @Param("name") name: string
     ): Promise<DiscordRoleProductResponseDto> {
-        const res: Result<Option<DiscordRoleProductEntity>, Exception> = await this.discordRolesServices.fetch({
+        const res: Result<Option<DiscordRoleProductEntity>, Exception> = await this.discordRolesServices.fetchOne({
             server: {
                 type: FetchDiscordServerTypeEnum.SERVER_ID,
                 value: server_id

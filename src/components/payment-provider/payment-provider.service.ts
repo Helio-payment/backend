@@ -6,6 +6,7 @@ import { ProductEntity } from "../product/product.entity";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 import { Result } from "oxide.ts";
 import { Exception } from "src/utils/exception";
+import { DiscordRoleProductEntity } from "../product/discord/roles/discord-roles-products.entity";
 
 @Injectable()
 export class PaymentProviderService {
@@ -27,7 +28,11 @@ export class PaymentProviderService {
         }
     }
 
-    public async buy(provider: PaymentProvider, discord: DiscordServerEntity, product: ProductEntity) {
+    public async buy(
+        provider: PaymentProvider,
+        discord: DiscordServerEntity,
+        product: DiscordRoleProductEntity
+    ): Promise<Result<string, Exception>> {
         switch (provider) {
             case PaymentProvider.PAYPAL:
                 return this.paypal.buy(discord, product);

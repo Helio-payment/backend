@@ -1,24 +1,23 @@
 import { HttpStatus, Injectable } from "@nestjs/common";
 import { BuyRequestDto } from "./dto-request/buy-request.dto";
-import { Err, Option, Result } from "oxide.ts";
+import { Err, Ok, Option, Result } from "oxide.ts";
 import { BuyResponseDto } from "./dto-response/buy-response.dto";
 import { Exception } from "src/utils/exception";
-import { ProductService } from "../product/product.service";
-import { ProductEntity } from "../product/product.entity";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 import { DiscordServerService } from "../discord-server/discord-server.service";
 import { PaymentProviderService } from "../payment-provider/payment-provider.service";
-
+import { DiscordRoleProductEntity } from "../product/discord/roles/discord-roles-products.entity";
+import { DiscordRolesProductService } from "../product/discord/roles/discord-roles-product.service";
 @Injectable()
 export class BuyService {
     public constructor(
-        private productService: ProductService,
+        private discordProductService: DiscordRolesProductService,
         private discordServerService: DiscordServerService,
         private paymentService: PaymentProviderService
     ) { }
 
     public async buy(dto: BuyRequestDto): Promise<Result<BuyResponseDto, Exception>> {
-        const productRes: Result<Option<ProductEntity>, Exception> = await this.productService.fetchOne(dto.product);
+        const productRes: Result<Option<DiscordRoleProductEntity>, Exception> = await this.discordProductService.fetchOne(dto.product);
         const serverRes: Result<Option<DiscordServerEntity>, Exception> = await this.discordServerService.fetchOne(dto.server);
         
         if (productRes.isErr())
@@ -30,9 +29,15 @@ export class BuyService {
         if (serverRes.unwrap().isNone())
             return Err(new Exception(HttpStatus.NOT_FOUND, ["server not found"]));
 
-        const product: ProductEntity = productRes.unwrap().unwrap();
+        const product: DiscordRoleProductEntity = productRes.unwrap().unwrap();
         const server: DiscordServerEntity = serverRes.unwrap().unwrap();
+        const res: Result<string, Exception> = await this.paymentService.buy(dto.type, server, product);
 
-        return Err(new Exception(HttpStatus.INTERNAL_SERVER_ERROR, ["Not implemented"]));
+        if (res.isErr())
+            return res;
+        return Ok({
+            price: product.price,
+            url: res.unwrap(),
+        })
     }
 }

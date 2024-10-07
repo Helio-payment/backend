@@ -6,7 +6,7 @@ import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 
 export interface ProductEntityInterface {
     type: ProductEnum;
-    server: DiscordServerEntity;
+    server?: DiscordServerEntity;
 }
 
 @Entity("products")
