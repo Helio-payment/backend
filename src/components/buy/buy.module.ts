@@ -6,6 +6,7 @@ import { BuyController } from "./buy.controller";
 import { ProductModule } from "../product/product.module";
 import { DiscordServerModule } from "../discord-server/discord-server.module";
 import { PaymentProviderModule } from "../payment-provider/payment-provider.module";
+import { DiscordRolesProductsModule } from "../product/discord/roles/discord-roles-products.module";
 
 @Module({
     imports: [
@@ -13,7 +14,8 @@ import { PaymentProviderModule } from "../payment-provider/payment-provider.modu
         AuthModule,
         ProductModule,
         DiscordServerModule,
-        PaymentProviderModule
+        PaymentProviderModule,
+        DiscordRolesProductsModule
     ],
     providers: [BuyService],
     controllers: [BuyController]

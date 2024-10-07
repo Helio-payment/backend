@@ -46,7 +46,27 @@ export class StripeService extends AbstractPaymentProvider {
     }
 
     public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity): Promise<Result<string, Exception>> {
-        return Err(new Exception(HttpStatus.INTERNAL_SERVER_ERROR, ["Not implemented"]));
+        const session: Stripe.Response<Stripe.Checkout.Session> = await this.stripe.checkout.sessions.create({
+            success_url: "http://localhost:3000/success",
+            line_items: [
+                {
+                    price_data: {
+                        currency: "usd",
+                        product_data: {
+                            name: product.role_name,
+                            description: "give this role to an user"
+                        },
+                        unit_amount: product.price * 100
+                    },
+                    quantity: 1
+                }
+            ],
+            mode: "payment"
+        },{
+            stripeAccount: discordServer.stripe_id,
+        })
+
+        return Ok(session.url ?? "url is supposed to be here");
     }
 
     public async setup(discordServer: DiscordServerEntity, stripe_id: string) {

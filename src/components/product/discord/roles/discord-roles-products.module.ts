@@ -19,6 +19,7 @@ import { DiscordServerModule } from "../../../discord-server/discord-server.modu
         DiscordServerModule
     ],
     controllers: [DiscordRolesProductsController],
-    providers: [DiscordRolesProductService]    
+    providers: [DiscordRolesProductService],
+    exports: [DiscordRolesProductService]
 })
 export class DiscordRolesProductsModule {}

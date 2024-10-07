@@ -8,6 +8,7 @@ import { join } from 'path';
 import { ProductModule } from './components/product/product.module';
 import { DonateModule } from './components/donate/donate.module';
 import { DiscordRolesProductsModule } from './components/product/discord/roles/discord-roles-products.module';
+import { BuyModule } from './components/buy/buy.module';
 
 @Module({
     imports: [
@@ -31,7 +32,8 @@ import { DiscordRolesProductsModule } from './components/product/discord/roles/d
         UserModule,
         AuthModule,
         ProductModule,
-        DonateModule
+        DonateModule,
+        BuyModule
     ],
 })
 export class AppModule {}
