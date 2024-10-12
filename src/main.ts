@@ -14,6 +14,7 @@ async function bootstrap() {
         const httpsOptions = {
             key: fs.readFileSync(`${process.env.HTTPS_CERTIFICATES}/private-key.pem`),
             cert: fs.readFileSync(`${process.env.HTTPS_CERTIFICATES}/public-certificate.pem`),
+            passphrase: process.env.HTTPS_PASSPHRASE
         };
 
         app = await NestFactory.create(AppModule, {
