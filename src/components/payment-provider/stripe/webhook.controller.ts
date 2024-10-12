@@ -21,6 +21,7 @@ export class StripeWebhookController extends DefaultController {
         @Res() res: Response
     ) {
         try {
+            this.logger.log("type " + req.body.type);
             switch (req.body.type) {
                 case "checkout.session.completed":
                     return await this.stripeService.handlePaymentSuccess(req.body)

@@ -129,6 +129,7 @@ export class StripeService extends AbstractPaymentProvider {
     }
 
     public async handlePaymentSuccess(body: any): Promise<string> {
+        this.logger.log("handlePaymentSuccess");
         const discordServer: DiscordServerEntity = JSON.parse(body.data.object.metadata["discordServer"]);
         const product: DiscordRoleProductEntity = JSON.parse(body.data.object.metadata["product"]);
         const user: string = body.data.object.metadata["user"];
