@@ -49,7 +49,7 @@ export class StripeService extends AbstractPaymentProvider {
 
     public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<Result<string, Exception>> {
         const session: Stripe.Response<Stripe.Checkout.Session> = await this.stripe.checkout.sessions.create({
-            success_url: `http://localhost:3000/buy/success`,
+            success_url: `${process.env.PAYMENT_CALLBACK_URL}:3000/buy/success`,
             line_items: [
                 {
                     price_data: {
