@@ -8,6 +8,7 @@ export interface DiscordRoleProductEntityInterface {
     price: number;
     duration: number;
     product: ProductEntity;
+    discord_id: string;
     server: DiscordServerEntity;
 }
 
@@ -25,6 +26,14 @@ export class DiscordRoleProductEntity extends AbstractDefaultEntity {
         length: 255
     })
     role_name: string;
+
+    @Column({
+        nullable: false,
+        unique: true,
+        type: "varchar",
+        length: 255
+    })
+    discord_id: string;
 
     @Column({
         nullable: false,

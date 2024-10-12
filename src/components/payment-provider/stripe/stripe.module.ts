@@ -5,9 +5,10 @@ import { DiscordServerModule } from "../../discord-server/discord-server.module"
 import { AuthModule } from "../../auth/auth.module";
 import { UserModule } from "../../user/user.module";
 import { StripeController } from "./stripe.controller";
+import { DiscordRolesProductsModule } from "src/components/product/discord/roles/discord-roles-products.module";
 
 @Module({
-    imports: [DiscordServerModule, UserModule, AuthModule],
+    imports: [DiscordServerModule, DiscordRolesProductsModule, UserModule, AuthModule],
     providers: [StripeService],
     controllers: [StripeWebhookController, StripeController],
     exports: [StripeService]

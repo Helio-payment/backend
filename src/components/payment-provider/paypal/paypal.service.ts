@@ -2,7 +2,6 @@ import { HttpStatus, Injectable, Logger } from "@nestjs/common";
 import { AbstractPaymentProvider } from "../payment-provider.abstract";
 import { Err, Ok, Result } from "oxide.ts";
 import { Exception } from "../../../utils/exception";
-import { ProductEntity } from "src/components/product/product.entity";
 import { DiscordServerEntity } from "src/components/discord-server/discord-server.entity";
 import { DiscordRoleProductEntity } from "src/components/product/discord/roles/discord-roles-products.entity";
 
@@ -112,7 +111,7 @@ export class PaypalService extends AbstractPaymentProvider {
         return res.json();
     }
 
-    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity): Promise<Result<string, Exception>> {
+    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<Result<string, Exception>> {
         if (!discordServer.paypal_link)
             return Err(new Exception(HttpStatus.BAD_REQUEST, ["No paypal link"]));
         return Err(new Exception(HttpStatus.INTERNAL_SERVER_ERROR, ["Not implemented"]));

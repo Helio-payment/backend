@@ -7,6 +7,7 @@ import { DiscordRolesProductsController } from "./discord-roles-product.controll
 import { DiscordRolesProductService } from "./discord-roles-product.service";
 import { ProductModule } from "../../product.module";
 import { DiscordServerModule } from "../../../discord-server/discord-server.module";
+import { DiscordModule } from "src/components/discord/discord.module";
 
 @Module({
     imports: [
@@ -16,7 +17,8 @@ import { DiscordServerModule } from "../../../discord-server/discord-server.modu
         UserModule,
         AuthModule,
         ProductModule,
-        DiscordServerModule
+        DiscordServerModule,
+        DiscordModule
     ],
     controllers: [DiscordRolesProductsController],
     providers: [DiscordRolesProductService],

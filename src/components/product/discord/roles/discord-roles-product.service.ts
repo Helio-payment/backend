@@ -13,13 +13,15 @@ import { ProductEnum } from "../../../../enum/product.enum";
 import { DiscordServerEntity } from "../../../discord-server/discord-server.entity";
 import { DiscordServerService } from "../../../discord-server/discord-server.service";
 import { FetchDiscordRolesProductRequestDto, FetchDiscordRolesProductType } from "./dto-request/fetch-discord-roles-product-request.dto";
+import { DiscordService } from "src/components/discord/discord.service";
 
 @Injectable()
 export class DiscordRolesProductService extends DefaultService<DiscordRoleProductEntity> {
     public constructor(
         @InjectRepository(DiscordRoleProductEntity) discordRoleProductRepository: Repository<DiscordRoleProductEntity>,
         private productService: ProductService,
-        private discordServerService: DiscordServerService
+        private discordServerService: DiscordServerService,
+        private discordService: DiscordService
     ) {
         super(DiscordRolesProductService.name, discordRoleProductRepository)
     }
@@ -74,12 +76,24 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
             return roleRes;
         if (roleRes.unwrap().isSome())
             return Err(new Exception(HttpStatus.BAD_REQUEST, ["discord role already exists"]));
+
+        const discordCreateRes: Result<string, Exception> = await this.discordService.createRole({
+            name: dto.role_name
+        }, discordServer.unwrap().unwrap().discord_id);
+
+        if (discordCreateRes.isErr())
+            return discordCreateRes;
         return this.saveOne(new DiscordRoleProductEntity({
             duration: dto.duration,
             price: dto.price,
             product: productRes.unwrap().unwrap(),
             role_name: dto.role_name,
-            server: discordServer.unwrap().unwrap()
+            server: discordServer.unwrap().unwrap(),
+            discord_id: discordCreateRes.unwrap()
         }))
+    }
+
+    public async addToUser(discord: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<void> {
+        this.discordService.addRoleToUser(discord.discord_id, user, product.discord_id)
     }
 }

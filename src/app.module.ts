@@ -9,6 +9,7 @@ import { ProductModule } from './components/product/product.module';
 import { DonateModule } from './components/donate/donate.module';
 import { DiscordRolesProductsModule } from './components/product/discord/roles/discord-roles-products.module';
 import { BuyModule } from './components/buy/buy.module';
+import { DiscordModule } from './components/discord/discord.module';
 
 @Module({
     imports: [
@@ -33,7 +34,8 @@ import { BuyModule } from './components/buy/buy.module';
         AuthModule,
         ProductModule,
         DonateModule,
-        BuyModule
+        BuyModule,
+        DiscordModule
     ],
 })
 export class AppModule {}

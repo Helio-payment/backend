@@ -31,13 +31,14 @@ export class PaymentProviderService {
     public async buy(
         provider: PaymentProvider,
         discord: DiscordServerEntity,
-        product: DiscordRoleProductEntity
+        product: DiscordRoleProductEntity,
+        user_id: string
     ): Promise<Result<string, Exception>> {
         switch (provider) {
             case PaymentProvider.PAYPAL:
-                return this.paypal.buy(discord, product);
+                return this.paypal.buy(discord, product, user_id);
             case PaymentProvider.STRIPE:
-                return this.stripe.buy(discord, product);
+                return this.stripe.buy(discord, product, user_id);
         }
     }
 }

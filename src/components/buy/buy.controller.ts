@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from "@nestjs/common";
+import { Body, Controller, Get, Post, Query } from "@nestjs/common";
 import { DefaultController } from "src/abstract/controller/default.controller.abstract";
 import { UserService } from "../user/user.service";
 import { AuthService } from "../auth/auth.service";
@@ -27,5 +27,13 @@ export class BuyController extends DefaultController {
         if (res.isErr())
             throw res.unwrapErr().toHttpException();
         return res.unwrap();
+    }
+
+    @Get("/success")
+    public async buySuccess(
+        @Query() dto: any
+    ): Promise<string> {
+        this.logger.log(JSON.stringify(dto));
+        return "str"
     }
 }

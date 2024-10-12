@@ -8,6 +8,7 @@ import { DiscordServerService } from '../../discord-server/discord-server.servic
 import { CreateStripeOauthRequestDto } from './dto-request/create-stripe-oauth-request.dto';
 import { FetchDiscordServerTypeEnum } from '../../discord-server/dto-request/fetch-discord-server-request.dto';
 import { DiscordRoleProductEntity } from '../../product/discord/roles/discord-roles-products.entity';
+import { DiscordRolesProductService } from 'src/components/product/discord/roles/discord-roles-product.service';
 
 @Injectable()
 export class StripeService extends AbstractPaymentProvider {
@@ -15,7 +16,8 @@ export class StripeService extends AbstractPaymentProvider {
     private logger: Logger = new Logger(StripeService.name);
 
     public constructor(
-        private discordServerService: DiscordServerService
+        private discordServerService: DiscordServerService,
+        private discordRoleProductService: DiscordRolesProductService
     ) {
         super();
         this.stripe = new Stripe(process.env.STRIPE_PRIV_KEY as string);
@@ -45,9 +47,9 @@ export class StripeService extends AbstractPaymentProvider {
         return Ok(session.url ?? "url is supposed to be here");
     }
 
-    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity): Promise<Result<string, Exception>> {
+    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<Result<string, Exception>> {
         const session: Stripe.Response<Stripe.Checkout.Session> = await this.stripe.checkout.sessions.create({
-            success_url: "http://localhost:3000/success",
+            success_url: `http://localhost:3000/buy/success`,
             line_items: [
                 {
                     price_data: {
@@ -61,8 +63,13 @@ export class StripeService extends AbstractPaymentProvider {
                     quantity: 1
                 }
             ],
+            metadata: {
+                discordServer: JSON.stringify(discordServer),
+                product: JSON.stringify(product),
+                user
+            },
             mode: "payment"
-        },{
+        }, {
             stripeAccount: discordServer.stripe_id,
         })
 
@@ -84,7 +91,7 @@ export class StripeService extends AbstractPaymentProvider {
             return Err(new Exception(HttpStatus.NOT_FOUND, ["Discord server not found"]));
         return Ok(this.stripe.oauth.authorizeUrl({
             client_id: process.env.STRIPE_CLIENT_ID ?? "",
-            redirect_uri: "https://helio-payment.com/stripe/server/verif",
+            redirect_uri: `${process.env.PAYMENT_CALLBACK_URL}/stripe/server/verif`,
             response_type: 'code',
             state: fetchDiscordRes.unwrap().unwrap().uuid
         }));
@@ -119,5 +126,15 @@ export class StripeService extends AbstractPaymentProvider {
         if (updateRes.isErr())
             return updateRes;
         return Ok("ok");
+    }
+
+    public async handlePaymentSuccess(body: any): Promise<string> {
+        const discordServer: DiscordServerEntity = JSON.parse(body.data.object.metadata["discordServer"]);
+        const product: DiscordRoleProductEntity = JSON.parse(body.data.object.metadata["product"]);
+        const user: string = body.data.object.metadata["user"];
+
+        this.logger.log(JSON.stringify(body.data.object.metadata));
+        await this.discordRoleProductService.addToUser(discordServer, product, user);
+        return "OK";
     }
 }
