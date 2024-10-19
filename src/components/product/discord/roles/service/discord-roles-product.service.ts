@@ -1,19 +1,21 @@
 import { HttpStatus, Injectable } from "@nestjs/common";
-import { DefaultService } from "../../../../abstract/service/default.service";
-import { DiscordRoleProductEntity } from "./discord-roles-products.entity";
+import { DefaultService } from "../../../../../abstract/service/default.service";
+import { DiscordRoleProductEntity } from "../entity/discord-roles-products.entity";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { FilterDiscordRolesProductRequestDto } from "./dto-request/filter-discord-roles-products-request.dto";
-import { Err, Option, Result } from "oxide.ts";
-import { Exception } from "../../../../utils/exception";
-import { CreateDiscordRolesProductRequestDto } from "./dto-request/create-discord-roles-products-request.dto";
-import { ProductService } from "../../product.service";
-import { ProductEntity } from "../../product.entity";
-import { ProductEnum } from "../../../../enum/product.enum";
-import { DiscordServerEntity } from "../../../discord-server/discord-server.entity";
-import { DiscordServerService } from "../../../discord-server/discord-server.service";
-import { FetchDiscordRolesProductRequestDto, FetchDiscordRolesProductType } from "./dto-request/fetch-discord-roles-product-request.dto";
+import { FilterDiscordRolesProductRequestDto } from "../dto-request/filter-discord-roles-products-request.dto";
+import { Err, Ok, Option, Result } from "oxide.ts";
+import { Exception } from "../../../../../utils/exception";
+import { CreateDiscordRolesProductRequestDto } from "../dto-request/create-discord-roles-products-request.dto";
+import { ProductService } from "../../../product.service";
+import { ProductEntity } from "../../../product.entity";
+import { ProductEnum } from "../../../../../enum/product.enum";
+import { DiscordServerEntity } from "../../../../discord-server/discord-server.entity";
+import { DiscordServerService } from "../../../../discord-server/discord-server.service";
+import { FetchDiscordRolesProductRequestDto, FetchDiscordRolesProductType } from "../dto-request/fetch-discord-roles-product-request.dto";
 import { DiscordService } from "src/components/discord/discord.service";
+import { DiscordRolesProductInstanceService } from "./discord-roles-product-instance.service";
+import { DiscordRoleProductInstanceEntity } from "../entity/discord-roles-products-instance.entity";
 
 @Injectable()
 export class DiscordRolesProductService extends DefaultService<DiscordRoleProductEntity> {
@@ -21,7 +23,8 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
         @InjectRepository(DiscordRoleProductEntity) discordRoleProductRepository: Repository<DiscordRoleProductEntity>,
         private productService: ProductService,
         private discordServerService: DiscordServerService,
-        private discordService: DiscordService
+        private discordService: DiscordService,
+        private discordRolesProductInstanceService: DiscordRolesProductInstanceService
     ) {
         super(DiscordRolesProductService.name, discordRoleProductRepository)
     }
@@ -93,7 +96,26 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
         }))
     }
 
-    public async addToUser(discord: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<void> {
-        this.discordService.addRoleToUser(discord.discord_id, user, product.discord_id)
+    public async addToUser(discord: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<Result<void, Exception>> {
+        let expires_at: Date = new Date();
+
+        expires_at.setDate(expires_at.getDate() + product.duration * 60000);
+
+        const res: Result<string, Exception> = await this.discordService.addRoleToUser(discord.discord_id, user, product.discord_id);
+
+        if (res.isErr())
+            return res;
+
+        const instanceRes: Result<DiscordRoleProductInstanceEntity, Exception>
+            = await this.discordRolesProductInstanceService.create(new DiscordRoleProductInstanceEntity({
+                user_id: user,
+                role_id: product.discord_id,
+                server_id: discord.discord_id,
+                expires_at,
+            }));
+
+        if (instanceRes.isErr())
+            return instanceRes;
+        return Ok(undefined);
     }
 }

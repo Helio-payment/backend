@@ -14,7 +14,7 @@ import {
     Routes,
     SharedSlashCommand,
 } from 'discord.js';
-import { DiscordRoleProductEntity } from "../product/discord/roles/discord-roles-products.entity";
+import { DiscordRoleProductEntity } from "../product/discord/roles/entity/discord-roles-products.entity";
 import { Err, Ok, Result } from "oxide.ts";
 import { Exception } from "src/utils/exception";
 
@@ -71,5 +71,13 @@ export class DiscordService {
         const role: Role = await guild.roles.create(option)
 
         return Ok(role.id);
+    }
+
+    public async removeRole(user_id: string, server_id: string, role_id: string): Promise<Result<void, Exception>> {
+        const guild: Guild = await this.client.guilds.fetch(server_id);
+        const member: GuildMember = await guild.members.fetch(user_id);
+
+        await member.roles.remove(role_id);
+        return Ok(undefined);
     }
 }

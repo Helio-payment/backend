@@ -7,8 +7,8 @@ import { DiscordServerEntity } from '../../discord-server/discord-server.entity'
 import { DiscordServerService } from '../../discord-server/discord-server.service';
 import { CreateStripeOauthRequestDto } from './dto-request/create-stripe-oauth-request.dto';
 import { FetchDiscordServerTypeEnum } from '../../discord-server/dto-request/fetch-discord-server-request.dto';
-import { DiscordRoleProductEntity } from '../../product/discord/roles/discord-roles-products.entity';
-import { DiscordRolesProductService } from 'src/components/product/discord/roles/discord-roles-product.service';
+import { DiscordRoleProductEntity } from '../../product/discord/roles/entity/discord-roles-products.entity';
+import { DiscordRolesProductService } from '../../product/discord/roles/service/discord-roles-product.service';
 
 @Injectable()
 export class StripeService extends AbstractPaymentProvider {

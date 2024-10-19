@@ -10,6 +10,7 @@ import { DonateModule } from './components/donate/donate.module';
 import { DiscordRolesProductsModule } from './components/product/discord/roles/discord-roles-products.module';
 import { BuyModule } from './components/buy/buy.module';
 import { DiscordModule } from './components/discord/discord.module';
+import { ScheduleModule } from '@nestjs/schedule';
 
 @Module({
     imports: [
@@ -35,7 +36,8 @@ import { DiscordModule } from './components/discord/discord.module';
         ProductModule,
         DonateModule,
         BuyModule,
-        DiscordModule
+        DiscordModule,
+        ScheduleModule.forRoot()
     ],
 })
 export class AppModule {}

@@ -1,7 +1,7 @@
-import { AbstractDefaultEntity } from "../../../../abstract/entity/default.entity.abstract";
+import { AbstractDefaultEntity } from "../../../../../abstract/entity/default.entity.abstract";
 import { Column, Entity, ManyToOne, OneToOne } from "typeorm";
-import { ProductEntity } from "../../product.entity";
-import { DiscordServerEntity } from "../../../discord-server/discord-server.entity";
+import { ProductEntity } from "../../../product.entity";
+import { DiscordServerEntity } from "../../../../discord-server/discord-server.entity";
 
 export interface DiscordRoleProductEntityInterface {
     role_name: string;

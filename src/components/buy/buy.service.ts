@@ -6,8 +6,8 @@ import { Exception } from "src/utils/exception";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 import { DiscordServerService } from "../discord-server/discord-server.service";
 import { PaymentProviderService } from "../payment-provider/payment-provider.service";
-import { DiscordRoleProductEntity } from "../product/discord/roles/discord-roles-products.entity";
-import { DiscordRolesProductService } from "../product/discord/roles/discord-roles-product.service";
+import { DiscordRoleProductEntity } from "../product/discord/roles/entity/discord-roles-products.entity";
+import { DiscordRolesProductService } from "../product/discord/roles/service/discord-roles-product.service";
 @Injectable()
 export class BuyService {
     public constructor(

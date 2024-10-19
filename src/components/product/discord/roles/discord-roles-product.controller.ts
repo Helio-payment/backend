@@ -2,10 +2,10 @@ import { Body, Controller, Get, HttpStatus, NotFoundException, Param, Post, Quer
 import { DefaultController } from "../../../../abstract/controller/default.controller.abstract";
 import { AuthService } from "../../../auth/auth.service";
 import { UserService } from "../../../user/user.service";
-import { DiscordRolesProductService } from "./discord-roles-product.service";
+import { DiscordRolesProductService } from "./service/discord-roles-product.service";
 import { FilterDiscordRolesProductRequestDto } from "./dto-request/filter-discord-roles-products-request.dto";
 import { Option, Result } from "oxide.ts";
-import { DiscordRoleProductEntity } from "./discord-roles-products.entity";
+import { DiscordRoleProductEntity } from "./entity/discord-roles-products.entity";
 import { Exception } from "../../../../utils/exception";
 import { plainToInstance } from "class-transformer";
 import { CreateDiscordRolesProductRequestDto } from "./dto-request/create-discord-roles-products-request.dto";

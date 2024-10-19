@@ -6,7 +6,7 @@ import { ProductEntity } from "../product/product.entity";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";
 import { Result } from "oxide.ts";
 import { Exception } from "src/utils/exception";
-import { DiscordRoleProductEntity } from "../product/discord/roles/discord-roles-products.entity";
+import { DiscordRoleProductEntity } from "../product/discord/roles/entity/discord-roles-products.entity";
 
 @Injectable()
 export class PaymentProviderService {

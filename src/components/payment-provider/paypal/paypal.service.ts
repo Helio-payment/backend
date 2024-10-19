@@ -3,7 +3,7 @@ import { AbstractPaymentProvider } from "../payment-provider.abstract";
 import { Err, Ok, Result } from "oxide.ts";
 import { Exception } from "../../../utils/exception";
 import { DiscordServerEntity } from "src/components/discord-server/discord-server.entity";
-import { DiscordRoleProductEntity } from "src/components/product/discord/roles/discord-roles-products.entity";
+import { DiscordRoleProductEntity } from "src/components/product/discord/roles/entity/discord-roles-products.entity";
 
 @Injectable()
 export class PaypalService extends AbstractPaymentProvider {
