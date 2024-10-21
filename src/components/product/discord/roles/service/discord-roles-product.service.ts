@@ -99,7 +99,7 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
     public async addToUser(discord: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<Result<void, Exception>> {
         let expires_at: Date = new Date();
 
-        expires_at.setDate(expires_at.getDate() + product.duration * 60000);
+        expires_at.setMinutes(expires_at.getMinutes() + product.duration);
 
         const res: Result<string, Exception> = await this.discordService.addRoleToUser(discord.discord_id, user, product.discord_id);
 

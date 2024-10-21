@@ -23,6 +23,7 @@ export class DiscordRolesProductInstanceService extends DefaultService<DiscordRo
 
     @Cron(CronExpression.EVERY_MINUTE)
     private async verifExpires(): Promise<void> {
+        this.logger.verbose("verifExpires " + JSON.stringify({ expires_at: LessThan(new Date()) }));
         const res: Result<[DiscordRoleProductInstanceEntity[], number], Exception> = await this.findManyAndCount({
             where: {
                 expires_at: LessThan(new Date())
@@ -37,7 +38,19 @@ export class DiscordRolesProductInstanceService extends DefaultService<DiscordRo
         const [roles, number] = res.unwrap();
 
         for (const role of roles) {
+            const removeRes: Result<void, Exception> = await this.discordService.removeRole(role.user_id, role.server_id, role.role_id);
 
+            if (removeRes.isErr()) {
+                this.logger.error(res.unwrapErr());
+                break;
+            }
+
+            const deleteRes: Result<DiscordRoleProductInstanceEntity, Exception> = await this.deleteOne(role);
+
+            if (removeRes.isErr()) {
+                this.logger.error(res.unwrapErr());
+                break;
+            }
         }
     }
 }
