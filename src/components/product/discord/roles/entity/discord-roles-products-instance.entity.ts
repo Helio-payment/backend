@@ -8,7 +8,7 @@ export interface DiscordRoleProductInstanceEntityInterface {
     expires_at: Date;
 }
 
-@Entity("discord_roles_products")
+@Entity("discord_roles_products_instance")
 export class DiscordRoleProductInstanceEntity extends AbstractDefaultEntity {
     public constructor(data: DiscordRoleProductInstanceEntityInterface) {
         super();
