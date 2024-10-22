@@ -1,15 +1,17 @@
 import { AbstractDefaultEntity } from "../../abstract/entity/default.entity.abstract";
-import { Column, Entity, OneToMany } from "typeorm";
+import { Column, Entity, ManyToOne, OneToMany } from "typeorm";
 import { ProductEntity } from "../product/product.entity";
 import { RoleEnum } from "../../enum/roles.enum";
 import { DiscordRoleProductEntity } from "../product/discord/roles/entity/discord-roles-products.entity";
+import { DiscordServerRankEntity } from "./rank/discord-server-rank.entity";
 
 export interface DiscordServerEntityInterface {
     discord_id: string;
     paypal_link?: string;
     stripe_link?: string;
     products?: ProductEntity[];
-    role?: RoleEnum
+    role?: RoleEnum;
+    rank: DiscordServerRankEntity;
 }
 
 @Entity("discord_servers")
@@ -57,4 +59,7 @@ export class DiscordServerEntity extends AbstractDefaultEntity {
 
     @OneToMany(() => DiscordRoleProductEntity, role => role.server, { cascade: true })
     discord_roles: DiscordServerEntity;
+
+    @ManyToOne(() => DiscordServerRankEntity, rank => rank.servers, { cascade: false, nullable: false })
+    rank: DiscordServerRankEntity;
 }

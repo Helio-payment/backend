@@ -6,4 +6,12 @@ export class CreateDiscordServerRequestDto extends SetupDiscordServerRequestDto 
     @IsString()
     @IsUrl()
     paypal_link?: string;
+
+    @IsDefined()
+    @IsString()
+    discord_id: string;
+
+    @IsOptional()
+    @IsString()
+    stripe_id?: string;
 }

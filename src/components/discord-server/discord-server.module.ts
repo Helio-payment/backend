@@ -5,11 +5,17 @@ import { DiscordServerService as DiscordServerService } from "./discord-server.s
 import { DiscordServerController } from "./discord-server.controller";
 import { AuthModule } from "../auth/auth.module";
 import { UserModule } from "../user/user.module";
+import { DiscordServerRankModule } from "./rank/discord-server-rank.module";
 
 @Module({
-    imports: [TypeOrmModule.forFeature([DiscordServerEntity]), AuthModule, UserModule],
+    imports: [
+        TypeOrmModule.forFeature([DiscordServerEntity]),
+        AuthModule,
+        UserModule,
+        DiscordServerRankModule
+    ],
     providers: [DiscordServerService],
     controllers: [DiscordServerController],
-    exports: [DiscordServerService]
+    exports: [DiscordServerService, DiscordServerRankModule]
 })
 export class DiscordServerModule {}
