@@ -39,6 +39,9 @@ export class DiscordServerService extends DefaultService<DiscordServerEntity> {
             where: {
                 uuid: dto.type === FetchDiscordServerTypeEnum.UUID ? dto.value : undefined,
                 discord_id: dto.type === FetchDiscordServerTypeEnum.SERVER_ID ? dto.value : undefined,
+            },
+            relations: {
+                rank: true
             }
         })
     }

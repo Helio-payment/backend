@@ -7,7 +7,7 @@ export class CreateDiscordServerRankRequestDto {
 
     @IsDefined()
     @IsNumber()
-    @Min(1)
+    @Min(-1)
     number_of_discord_roles: number;
 
     @IsDefined()

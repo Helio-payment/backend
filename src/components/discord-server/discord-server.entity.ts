@@ -61,5 +61,5 @@ export class DiscordServerEntity extends AbstractDefaultEntity {
     discord_roles: DiscordServerEntity;
 
     @ManyToOne(() => DiscordServerRankEntity, rank => rank.servers, { cascade: false, nullable: false })
-    rank: DiscordServerRankEntity;
+    rank?: DiscordServerRankEntity;
 }

@@ -28,7 +28,7 @@ export class DiscordRolesProductsController extends DefaultController {
     public async getAllDiscordRoles(
         @Query() dto: FilterDiscordRolesProductRequestDto
     ): Promise<FilterDiscordRolesProductResponseDto> {
-        const res: Result<[DiscordRoleProductEntity[], number], Exception> = await this.discordRolesServices.fetchManyAndCount(dto);
+        const res: Result<[DiscordRoleProductEntity[], number], Exception> = await this.discordRolesServices.fetchMany(dto);
 
         if (res.isErr())
             throw res.unwrapErr().toHttpException();

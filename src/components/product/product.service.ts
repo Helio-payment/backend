@@ -4,7 +4,7 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { CreateProductRequestDto } from "./dto-request/create-product-request.dto";
 import { UserEntity } from "../user/user.entity";
-import { Err, Option, Result } from "oxide.ts";
+import { Err, Ok, Option, Result } from "oxide.ts";
 import { Exception } from "../../utils/exception";
 import { DiscordServerService } from "../discord-server/discord-server.service";
 import { DiscordServerEntity } from "../discord-server/discord-server.entity";

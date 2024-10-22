@@ -16,6 +16,7 @@ import { FetchDiscordRolesProductRequestDto, FetchDiscordRolesProductType } from
 import { DiscordService } from "src/components/discord/discord.service";
 import { DiscordRolesProductInstanceService } from "./discord-roles-product-instance.service";
 import { DiscordRoleProductInstanceEntity } from "../entity/discord-roles-products-instance.entity";
+import { FetchDiscordServerTypeEnum } from "src/components/discord-server/dto-request/fetch-discord-server-request.dto";
 
 @Injectable()
 export class DiscordRolesProductService extends DefaultService<DiscordRoleProductEntity> {
@@ -29,7 +30,7 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
         super(DiscordRolesProductService.name, discordRoleProductRepository)
     }
 
-    public async fetchManyAndCount(
+    public async fetchMany(
         dto: FilterDiscordRolesProductRequestDto
     ): Promise<Result<[DiscordRoleProductEntity[], number], Exception>> {
         const { order, order_column, page, size, ...data} = dto;
@@ -48,6 +49,24 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
         })
     }
 
+    public async checkNumberProducts(server: DiscordServerEntity): Promise<Result<boolean, Exception>> {
+        const products: Result<[DiscordRoleProductEntity[], number], Exception> = await this.fetchMany({
+            server: {
+                discord_id: server.discord_id
+            }
+        });
+
+        if (products.isErr())
+            return products;
+
+        const [data, count] = products.unwrap();
+
+        if (!server.rank)
+            return Err(new Exception(HttpStatus.BAD_REQUEST, ["You need rank relation in discordserver entity"]));
+        this.logger.log("data " + JSON.stringify(data) + " count " + count);
+        return Ok(count < server.rank.number_of_discord_roles);
+    }
+
     public async create(dto: CreateDiscordRolesProductRequestDto): Promise<Result<DiscordRoleProductEntity, Exception>> {
         const discordServer: Result<Option<DiscordServerEntity>, Exception> = await this.discordServerService.fetchOne(dto.server);
 
@@ -55,6 +74,14 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
             return discordServer;
         if (discordServer.unwrap().isNone())
             return Err(new Exception(HttpStatus.NOT_FOUND, ["discord server isn't found"]));
+
+        const discord: DiscordServerEntity = discordServer.unwrap().unwrap();
+        const check: Result<boolean, Exception> = await this.checkNumberProducts(discord);
+
+        if (check.isErr())
+            return check;
+        if (!check.unwrap())
+            return Err(new Exception(HttpStatus.BAD_REQUEST, ["You can't create other product"]));
 
         const productRes: Result<Option<ProductEntity>, Exception> = await this.productService.fetchOne({
             server: dto.server,
