@@ -7,6 +7,7 @@ import { Result } from "oxide.ts";
 import { Exception } from "src/utils/exception";
 import { Cron, CronExpression } from "@nestjs/schedule";
 import { DiscordService } from "src/components/discord/discord.service";
+import { FilterDiscordRolesProductInstanceRequestDto } from "../dto-request/filter-discord-roles-product-instance-request.dto";
 
 @Injectable()
 export class DiscordRolesProductInstanceService extends DefaultService<DiscordRoleProductInstanceEntity> {
@@ -19,6 +20,15 @@ export class DiscordRolesProductInstanceService extends DefaultService<DiscordRo
 
     public async create(entity: DiscordRoleProductInstanceEntity): Promise<Result<DiscordRoleProductInstanceEntity, Exception>> {
         return this.saveOne(entity);
+    }
+
+    public async filter(dto: FilterDiscordRolesProductInstanceRequestDto): Promise<Result<[DiscordRoleProductInstanceEntity[], number], Exception>> {
+        return this.findManyAndCount({
+            where: {
+                user_id: dto.user_id,
+                server_id: dto.server_id
+            }
+        })
     }
 
     @Cron(CronExpression.EVERY_MINUTE)
