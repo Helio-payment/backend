@@ -6,6 +6,9 @@ export class DiscordRolesProductInstanceResponseDto {
     user_id: string;
 
     @Expose()
+    user_from_id: string;
+
+    @Expose()
     server_id: string;
 
     @Expose()

@@ -47,7 +47,7 @@ export class StripeService extends AbstractPaymentProvider {
         return Ok(session.url ?? "url is supposed to be here");
     }
 
-    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<Result<string, Exception>> {
+    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity, user: string, from: string): Promise<Result<string, Exception>> {
         const session: Stripe.Response<Stripe.Checkout.Session> = await this.stripe.checkout.sessions.create({
             success_url: `${process.env.PAYMENT_CALLBACK_URL}/buy/success`,
             line_items: [
@@ -66,7 +66,8 @@ export class StripeService extends AbstractPaymentProvider {
             metadata: {
                 discordServer: JSON.stringify(discordServer),
                 product: JSON.stringify(product),
-                user
+                user,
+                from
             },
             mode: "payment"
         }, {
@@ -129,13 +130,13 @@ export class StripeService extends AbstractPaymentProvider {
     }
 
     public async handlePaymentSuccess(body: any): Promise<string> {
-        this.logger.log("handlePaymentSuccess");
         const discordServer: DiscordServerEntity = JSON.parse(body.data.object.metadata["discordServer"]);
         const product: DiscordRoleProductEntity = JSON.parse(body.data.object.metadata["product"]);
         const user: string = body.data.object.metadata["user"];
+        const from: string = body.data.object.metadata["from"];
 
         this.logger.log(JSON.stringify(body.data.object.metadata));
-        await this.discordRoleProductService.addToUser(discordServer, product, user);
+        await this.discordRoleProductService.addToUser(discordServer, product, user, from);
         return "OK";
     }
 }

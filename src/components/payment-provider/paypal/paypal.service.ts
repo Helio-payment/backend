@@ -111,7 +111,7 @@ export class PaypalService extends AbstractPaymentProvider {
         return res.json();
     }
 
-    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<Result<string, Exception>> {
+    public async buy(discordServer: DiscordServerEntity, product: DiscordRoleProductEntity, user: string, from: string): Promise<Result<string, Exception>> {
         if (!discordServer.paypal_link)
             return Err(new Exception(HttpStatus.BAD_REQUEST, ["No paypal link"]));
         return Err(new Exception(HttpStatus.INTERNAL_SERVER_ERROR, ["Not implemented"]));

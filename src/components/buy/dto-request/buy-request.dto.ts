@@ -1,5 +1,5 @@
 import { Type } from "class-transformer";
-import { IsDefined, IsEnum } from "class-validator";
+import { IsDefined, IsEnum, IsString } from "class-validator";
 import { FetchDiscordServerRequestDto } from "../../discord-server/dto-request/fetch-discord-server-request.dto";
 import { PaymentProvider } from "../../donate/dto-request/donate-request.dto";
 import { FetchDiscordRolesProductRequestDto } from "../../product/discord/roles/dto-request/fetch-discord-roles-product-request.dto";
@@ -21,4 +21,8 @@ export class BuyRequestDto {
     @IsDefined()
     @IsEnum(PaymentProvider)
     type: PaymentProvider;
+
+    @IsDefined()
+    @IsString()
+    from: string;
 }

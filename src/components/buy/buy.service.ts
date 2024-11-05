@@ -31,7 +31,7 @@ export class BuyService {
 
         const product: DiscordRoleProductEntity = productRes.unwrap().unwrap();
         const server: DiscordServerEntity = serverRes.unwrap().unwrap();
-        const res: Result<string, Exception> = await this.paymentService.buy(dto.type, server, product, dto.user.value);
+        const res: Result<string, Exception> = await this.paymentService.buy(dto.type, server, product, dto.user.value, dto.from);
 
         if (res.isErr())
             return res;

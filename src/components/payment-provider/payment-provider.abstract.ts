@@ -6,5 +6,5 @@ import { DiscordRoleProductEntity } from "../product/discord/roles/entity/discor
 
 export abstract class AbstractPaymentProvider {
     public abstract donateUrl(discord: DiscordServerEntity, price: number): Promise<Result<string, Exception>>;
-    public abstract buy(discord: DiscordServerEntity, product: DiscordRoleProductEntity, user_uuid: string): Promise<Result<string, Exception>>;
+    public abstract buy(discord: DiscordServerEntity, product: DiscordRoleProductEntity, user_uuid: string, from: string): Promise<Result<string, Exception>>;
 }

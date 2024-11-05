@@ -25,7 +25,7 @@ export class DiscordRolesProductInstanceService extends DefaultService<DiscordRo
     public async filter(dto: FilterDiscordRolesProductInstanceRequestDto): Promise<Result<[DiscordRoleProductInstanceEntity[], number], Exception>> {
         return this.findManyAndCount({
             where: {
-                user_id: dto.user_id,
+                user_from_id: dto.user_id,
                 server_id: dto.server_id
             }
         })

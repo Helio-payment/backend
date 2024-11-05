@@ -96,7 +96,7 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
         }))
     }
 
-    public async addToUser(discord: DiscordServerEntity, product: DiscordRoleProductEntity, user: string): Promise<Result<void, Exception>> {
+    public async addToUser(discord: DiscordServerEntity, product: DiscordRoleProductEntity, user: string, from: string): Promise<Result<void, Exception>> {
         let expires_at: Date = new Date();
 
         expires_at.setMinutes(expires_at.getMinutes() + product.duration);
@@ -109,6 +109,7 @@ export class DiscordRolesProductService extends DefaultService<DiscordRoleProduc
         const instanceRes: Result<DiscordRoleProductInstanceEntity, Exception>
             = await this.discordRolesProductInstanceService.create(new DiscordRoleProductInstanceEntity({
                 user_id: user,
+                user_from_id: from,
                 role_id: product.discord_id,
                 server_id: discord.discord_id,
                 expires_at,

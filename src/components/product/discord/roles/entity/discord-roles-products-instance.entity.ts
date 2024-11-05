@@ -6,6 +6,7 @@ export interface DiscordRoleProductInstanceEntityInterface {
     server_id: string;
     role_id: string;
     expires_at: Date;
+    user_from_id: string;
 }
 
 @Entity("discord_roles_products_instance")
@@ -22,6 +23,14 @@ export class DiscordRoleProductInstanceEntity extends AbstractDefaultEntity {
         length: 255
     })
     user_id: string;
+
+    @Column({
+        nullable: false,
+        unique: false,
+        type: "varchar",
+        length: 255
+    })
+    user_from_id: string;
 
     @Column({
         nullable: false,
